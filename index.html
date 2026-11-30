@@ -672,7 +672,12 @@ function wireLesson(L){
 /* ---------- runner (exercises & self-tests) ---------- */
 function seededOrder(id,n){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const norm=s=>String(s||'').toLowerCase().replace(/−/g,'-').replace(/[„“"'.!?;:]/g,'').replace(/\s+/g,' ').trim();
-function parseNum(s){s=String(s||'').replace(/−/g,'-').replace(/\s/g,'').replace(',','.').replace(/[^0-9.\/-]/g,'');if(s.includes('/')){const[a,b]=s.split('/').map(Number);return b?a/b:NaN}return s===''?NaN:Number(s)}
+function parseNum(s){s=String(s||'').replace(/[−–]/g,'-').replace(/\s/g,'').replace(/,/g,'.').replace(/[·×]/g,'*');
+ const SUP={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9,'⁻':'-'};s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUP[c]).join('')).replace(/\*\*/g,'^');
+ const fr=x=>{if(x.includes('/')){const[a,b]=x.split('/').map(Number);return b?a/b:NaN}return Number(x)};
+ const p=s.replace(/[^0-9.\/\-^()]/g,'').match(/^(-?)(?:\((-?\d+(?:\.\d+)?(?:\/\d+)?)\)|(\d+(?:\.\d+)?))\^\(?(-?\d+)\)?$/);
+ if(p){const v=Math.pow(fr(p[2]??p[3]),Number(p[4]));return p[1]?-v:v}
+ s=s.replace(/[^0-9.\/-]/g,'');if(s.includes('/'))return fr(s);return s===''?NaN:Number(s)}
 function startRun(sess){if(RO)return;
  const secs=[];
  const due=dueReview().slice(0,4).map(r=>({r,f:findItem(r.sid,r.iid)})).filter(x=>x.f&&(!sess||x.r.sid!==sess.id));
@@ -688,7 +693,7 @@ function qHTML(it,sec){
  const k=it._key,a=run.ans[k],g=run.graded,p=run.pts[k];let body='';
  if(it.type==='mc'){const ord=seededOrder(k,it.options.length);body=`<div class="opts">${ord.map(i=>{let c='opt';if(a===i)c+=' sel';if(g&&i===it.answer)c+=' right';if(g&&a===i&&i!==it.answer)c+=' wrong';return `<button class="${c}" data-k="${esc(k)}" data-i="${i}" ${g?'disabled':''}>${esc(it.options[i])}</button>`}).join('')}</div>`}
  else if(it.type==='open')body=`<textarea data-k="${esc(k)}" ${g?'readonly':''} placeholder="Напиши отговора си с пълни изречения…">${esc(a||'')}</textarea>`;
- else body=`<div class="row"><input type="text" inputmode="${it.type==='num'?'decimal':'text'}" data-k="${esc(k)}" value="${esc(a||'')}" ${g?'readonly':''} autocomplete="off">${it.unit?`<span class="unit">${esc(it.unit)}</span>`:''}</div>`;
+ else body=`<div class="row"><input type="text" ${it.type==='num'?'placeholder="число, напр. 49 или 7^2"':''} data-k="${esc(k)}" value="${esc(a||'')}" ${g?'readonly':''} autocomplete="off">${it.unit?`<span class="unit">${esc(it.unit)}</span>`:''}</div>`;
  let fb='';
  if(g){const ok=p>=maxPts(it);
   if(it.type==='open')fb=`<div class="fb"><b>Сравни отговора си с примерния</b><br>${esc(it.model)}<div class="row" style="margin-top:8px"><span>Колко точки си даваш по критериите отдолу? Бъди честна – така ще се върнат точно нещата за преговор.</span>${[0,1,2].map(n=>`<button data-self="${esc(k)}" data-n="${n}" ${p===n?'class="go"':''}>${n}</button>`).join('')}</div><div class="muted" style="margin-top:6px">${esc(it.rubric)}</div></div>`;
