@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2fa84f">
+<title>Моята тетрадка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a 6-year-old's own playbook – cheerful, loud colours, never a test.
+   IDEA: a football match: every right answer is a goal, every day's match earns a dino card for the album.
+   PICTURE: the mascot bunny in a striped no. 10 shirt on a sunny pitch; big picture answers.
+   COLOUR/TYPE: grass green pitch, sky blue, sunny yellow, tomato red accent; Nunito 800–900, huge letters.
+   LAYOUT: one column, giant tap targets (≥72px); options in a row on tablets, max 900px. */
+:root{color-scheme:light dark;
+ --sky:light-dark(#bfe6ff,#14213d);--grass:light-dark(#3cb45a,#1f6b35);--grass2:light-dark(#34a352,#1a5e2e);
+ --card:light-dark(#ffffff,#1e2a4a);--ink:light-dark(#22264a,#f1f3ff);--soft:light-dark(#5b6290,#b6bde6);
+ --sun:#ffc93c;--red:#ff5a4e;--blue:#3d8bff;--ok:#22b35e;--chip:light-dark(#eef4ff,#28365e);--line:light-dark(#dfe6f5,#34436e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+h1,h2{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(6px)}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:8px 14px;font-weight:900;font-size:18px;box-shadow:0 3px 0 var(--line);min-height:48px}
+.icon{width:56px;height:56px;border-radius:18px;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;font-size:26px;font-weight:900}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(3vw,12px) 48px}
+.hidden{display:none!important}
+</style>
+<div class="top" id="top">
+ <button class="icon hidden" id="homeBtn" aria-label="Към началото">⌂</button>
+ <span class="pill" id="goalPill" title="Голове днес">⚽ <span id="goalsToday">0</span></span>
+ <span class="pill" id="cardPill" title="Карти в албума">🃏 <span id="cardsCount">0</span></span>
+ <span class="sp"></span>
+ <button class="icon" id="parentBtn" aria-label="За родители" style="font-size:20px">👪</button>
+</div>
+
+<style>
+.hero{position:relative;margin:4px 0 18px;border-radius:28px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky) 55%,var(--grass) 55%);min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:repeating-linear-gradient(90deg,transparent 0 60px,#ffffff14 60px 120px);pointer-events:none}
+.hero .sunb{position:absolute;right:8%;top:8%;width:70px;height:70px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 14px #ffc93c44}
+.hero .msg{position:relative;z-index:1;padding:22px 0 26px 22px;align-self:center}
+.hero h1{font-size:clamp(32px,6vw,52px)}
+.hero .bub{display:inline-block;background:var(--card);border-radius:20px;padding:10px 16px;margin-top:12px;font-size:19px;box-shadow:0 4px 0 var(--line)}
+.hero svg{position:relative;z-index:1;width:100%;max-height:300px;display:block}
+.play{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:96px;border-radius:28px;background:var(--red);color:#fff;font-size:clamp(26px,5vw,36px);font-weight:900;box-shadow:0 8px 0 #c8382f;margin-bottom:22px;transition:transform .1s}
+.play:active{transform:translateY(5px);box-shadow:0 3px 0 #c8382f}
+.play small{display:block;font-size:16px;font-weight:700;opacity:.9}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{border-radius:24px;padding:16px 12px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#22264a;font-weight:900;font-size:21px;box-shadow:0 6px 0 #0002;transition:transform .1s}
+.tile:active{transform:translateY(4px)}
+.tile b{font-size:46px;line-height:1}
+.note{font-size:15px;color:var(--soft);margin-top:18px;text-align:center}
+@media(max-width:560px){.hero{grid-template-columns:1fr;background:linear-gradient(var(--sky),var(--sky) 62%,var(--grass) 62%)}.hero .msg{padding:20px 18px 0}.hero svg{max-height:230px}}
+</style>
+<main class="wrap" id="home">
+ <section class="hero">
+  <span class="sunb"></span>
+  <div class="msg">
+   <h1 id="hello">Здравей!</h1>
+   <div class="bub" id="mascotSay">Хайде да играем!</div>
+  </div>
+  <svg id="heroBunny" viewBox="0 0 220 250" aria-hidden="true"></svg>
+ </section>
+ <button class="play" id="matchBtn"><span>⚽</span><span>Мач на деня<small id="matchSub">8 задачи · печелиш карта с динозавър</small></span></button>
+ <div class="tiles">
+  <button class="tile" style="background:#ffd86b" data-go="letters"><b>А Б</b>Букви</button>
+  <button class="tile" style="background:#8fd3ff" data-go="reading"><b>МА</b>Чета</button>
+  <button class="tile" style="background:#9ee6a8" data-go="math"><b>3+2</b>Числа</button>
+  <button class="tile" style="background:#ffb3c7" data-go="write"><b>✏️</b>Пиша</button>
+  <button class="tile" style="background:#c9b8ff" data-go="facts"><b>💡</b>Знаеш ли?</button>
+  <button class="tile" style="background:#ffc08a" data-go="album"><b>🦖</b>Албум</button>
+ </div>
+ <p class="note">Натисни 🔊, за да чуеш задачата.</p>
+</main>
+
+<style>
+.qhead{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 3px var(--line)}
+.dot.g{background:var(--ok);box-shadow:none}.dot.m{background:var(--sun);box-shadow:none}.dot.now{box-shadow:inset 0 0 0 3px var(--blue)}
+.qcard{background:var(--card);border-radius:28px;padding:20px 18px 22px;box-shadow:0 6px 0 var(--line);text-align:center}
+.qt{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(20px,3.6vw,26px);font-weight:900;margin-bottom:12px}
+.say{flex:none;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;font-size:30px;box-shadow:0 5px 0 #2a64bf}
+.say:active{transform:translateY(3px);box-shadow:0 2px 0 #2a64bf}
+.stage{min-height:120px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:6px 0 16px}
+.big{font-size:clamp(64px,13vw,110px);font-weight:900;letter-spacing:.04em;line-height:1.05}
+.word{font-size:clamp(44px,9vw,76px);font-weight:900;letter-spacing:.08em}
+.sent{font-size:clamp(28px,5.5vw,42px);font-weight:900;letter-spacing:.04em;line-height:1.3}
+.emo{font-size:clamp(40px,8vw,58px);line-height:1.1}
+.pic{font-size:clamp(80px,16vw,120px);line-height:1}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:280px;padding:8px 10px;border-radius:20px;background:var(--chip)}
+.op{font-size:54px;font-weight:900;padding:0 6px}
+.gone{position:relative;opacity:.35}.gone::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:.9em;opacity:1}
+.fact{display:flex;gap:16px;align-items:center;text-align:start;background:var(--chip);border-radius:22px;padding:16px;margin-bottom:14px;font-size:21px}
+.fact .pic{flex:none}
+.opts{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:12px}
+.opt{min-height:110px;border-radius:24px;background:var(--chip);box-shadow:0 6px 0 var(--line);font-weight:900;font-size:clamp(40px,8vw,64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;transition:transform .1s,background .2s}
+.opt.txt{font-size:clamp(20px,3.8vw,26px);min-height:84px;line-height:1.2}
+.opt small{font-size:16px;font-weight:800;color:var(--soft)}
+.opt:active{transform:translateY(4px)}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 6px 0 #178a46}
+.opt.no{opacity:.35;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tiles2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:90px;margin-bottom:12px}
+.syl{min-width:110px;min-height:86px;border-radius:20px;background:var(--sun);color:#22264a;font-size:40px;font-weight:900;box-shadow:0 6px 0 #d9a21c;padding:0 14px}
+.syl.used{visibility:hidden}
+.slot{min-width:110px;min-height:86px;border-radius:20px;border:4px dashed var(--line);display:grid;place-items:center;font-size:40px;font-weight:900}
+.hint{margin-top:14px;background:var(--chip);border-radius:99px;padding:10px 18px;font-weight:800;min-height:48px}
+@media(max-width:520px){.opts{--c:2!important}.opts.c3s{--c:3!important}}
+</style>
+<main class="wrap hidden" id="quiz">
+ <div class="qhead"><div class="dots" id="dots"></div><span class="pill" id="qGoals">⚽ 0</span></div>
+ <div class="qcard" id="qcard"></div>
+</main>
+
+<style>
+.goal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:#0000}
+.goal.on{animation:flash 1.2s}
+@keyframes flash{0%{background:#0000}20%{background:#22b35e33}100%{background:#0000}}
+.goal .gw{position:relative;width:min(80vw,420px);aspect-ratio:2/1}
+.goal svg{width:100%;height:100%}
+.goal .ball{position:absolute;left:50%;bottom:-10%;font-size:56px;transform:translate(-50%,0)}
+.goal.on .ball{animation:kick .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes kick{from{transform:translate(-50%,60vh) scale(1.6) rotate(0)}to{transform:translate(-30%,-120%) scale(.8) rotate(540deg)}}
+.goal .txt{position:absolute;left:0;right:0;top:-70px;text-align:center;font-size:64px;font-weight:900;color:var(--red);text-shadow:0 4px 0 #fff;opacity:0}
+.goal.on .txt{animation:pop .9s .45s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+</style>
+<div class="goal hidden" id="goal"><div class="gw"><div class="txt">ГОЛ!</div>
+ <svg viewBox="0 0 200 100"><defs><pattern id="net" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#ffffff" stroke-width="1" opacity=".8"/></pattern></defs>
+ <rect x="8" y="8" width="184" height="88" fill="#ffffff22"/><rect x="8" y="8" width="184" height="88" fill="url(#net)"/>
+ <path d="M8 98V8h184v90" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M8 98V8h184v90" fill="none" stroke="#22264a" stroke-width="2"/></svg>
+ <div class="ball">⚽</div></div></div>
+
+<style>
+.end{text-align:center}
+.end h2{font-size:clamp(32px,6vw,48px);margin:8px 0}
+.end svg.m{width:200px;height:220px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:64px;padding:0 26px;border-radius:22px;background:var(--blue);color:#fff;font-size:22px;font-weight:900;box-shadow:0 6px 0 #2a64bf}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line)}
+.dcard{width:min(260px,80vw);margin:16px auto 0;border-radius:24px;padding:16px;color:#22264a;box-shadow:0 8px 0 #0002;text-align:center;animation:reveal .8s}
+@keyframes reveal{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.dcard .e{font-size:84px;line-height:1.1}
+.dcard h3{font-size:24px;margin:4px 0;font-weight:900}
+.dcard .st{display:flex;justify-content:space-around;font-size:15px;font-weight:800;background:#ffffffaa;border-radius:12px;padding:6px;margin:8px 0}
+.dcard p{font-size:15px;margin:0}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.album .dcard{width:auto;margin:0;animation:none}
+.album .lock{background:var(--card);color:var(--soft);display:grid;place-items:center;min-height:250px;font-size:60px;font-weight:900;box-shadow:0 6px 0 var(--line)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.pick button{min-height:64px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-size:30px;font-weight:900}
+.canv{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;border-radius:24px;background:var(--card);box-shadow:0 6px 0 var(--line);touch-action:none}
+.canv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:24px}
+</style>
+<main class="wrap hidden" id="page"></main>
+
+<style>
+.par h2{font-size:30px;margin:8px 0 12px}.par h3{font-size:20px;margin:18px 0 8px;font-weight:900}
+.box{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 4px 0 var(--line);margin-bottom:14px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.lg span{border-radius:12px;padding:6px 0;text-align:center;font-weight:900;font-size:22px;background:var(--chip)}
+.lg small{display:block;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;white-space:nowrap}
+.bar{height:10px;border-radius:9px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.days{display:flex;gap:4px;align-items:flex-end;height:90px}.days div{flex:1;background:var(--ok);border-radius:6px 6px 0 0;min-height:3px}
+.days.lab{height:auto;font-size:12px;color:var(--soft)}.days.lab span{flex:1;text-align:center}
+label.f{display:block;font-weight:800;margin:10px 0 4px}
+input.t{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg,transparent);color:var(--ink)}
+.small{font-size:15px;color:var(--soft)}
+textarea{width:100%;min-height:120px;font:14px/1.4 monospace;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:8px}
+</style>
+
+<script>
+{
+/* ---------- съхранение ---------- */
+const KEY='mini.v1';
+let P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){P={}}
+P.name=P.name||'';P.mascot=P.mascot||'Зайо Голчо';P.sk=P.sk||{};P.lt=P.lt||{};P.days=P.days||{};P.cards=P.cards||[];P.log=P.log||[];P.trace=P.trace||{};P.factsSeen=P.factsSeen||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=()=>(P.days[today()]=P.days[today()]||{g:0,n:0,m:0});
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+
+/* ---------- глас ---------- */
+let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^bg/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).toLowerCase());u.lang='bg-BG';if(voice)u.voice=voice;u.rate=.82;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){}}
+let ac=null;
+function chime(good){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=good?[523,659,784,1046]:[330,262];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+i*.09+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.09);o.stop(ac.currentTime+i*.09+.3)})}catch(e){}}
+
+/* ---------- талисманът: зайче футболист с номер 10 ---------- */
+function bunny(mood){
+ const mouth=mood==='wow'?'<ellipse cx="110" cy="128" rx="9" ry="11" fill="#8a2f45"/>':'<path d="M98 124q12 12 24 0" fill="none" stroke="#3a2f5b" stroke-width="4" stroke-linecap="round"/><rect x="104" y="126" width="12" height="9" rx="2" fill="#fff" stroke="#3a2f5b" stroke-width="2"/>';
+ return `<defs><clipPath id="sh${mood}"><path d="M62 160q48-14 96 0l6 62q-54 12-108 0z"/></clipPath></defs>
+ <ellipse cx="110" cy="240" rx="80" ry="9" fill="#0003"/>
+ <g transform="rotate(-14 80 60)"><ellipse cx="80" cy="52" rx="19" ry="50" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4"/><ellipse cx="80" cy="56" rx="9" ry="36" fill="#ffb3c7"/></g>
+ <g transform="rotate(16 140 60)"><ellipse cx="140" cy="52" rx="19" ry="50" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4"/><ellipse cx="140" cy="56" rx="9" ry="36" fill="#ffb3c7"/></g>
+ <path d="M62 160q48-14 96 0l6 62q-54 12-108 0z" fill="#fff"/>
+ <g clip-path="url(#sh${mood})"><rect x="72" y="140" width="14" height="100" fill="#74c0ff"/><rect x="100" y="140" width="14" height="100" fill="#74c0ff"/><rect x="128" y="140" width="14" height="100" fill="#74c0ff"/><rect x="152" y="140" width="14" height="100" fill="#74c0ff"/></g>
+ <path d="M62 160q48-14 96 0l6 62q-54 12-108 0z" fill="none" stroke="#3a2f5b" stroke-width="4"/>
+ <text x="110" y="206" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="34" fill="#22264a" stroke="#fff" stroke-width="5" paint-order="stroke">10</text>
+ <ellipse cx="54" cy="178" rx="12" ry="16" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4" transform="rotate(${mood==='wow'?-40:20} 54 178)"/>
+ <ellipse cx="166" cy="178" rx="12" ry="16" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4" transform="rotate(${mood==='wow'?40:-20} 166 178)"/>
+ <ellipse cx="86" cy="228" rx="20" ry="11" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4"/>
+ <circle cx="110" cy="104" r="54" fill="#fff8ee" stroke="#3a2f5b" stroke-width="4"/>
+ <ellipse cx="80" cy="118" rx="10" ry="7" fill="#ffb3c7" opacity=".8"/><ellipse cx="140" cy="118" rx="10" ry="7" fill="#ffb3c7" opacity=".8"/>
+ <circle cx="91" cy="98" r="8" fill="#22264a"/><circle cx="129" cy="98" r="8" fill="#22264a"/><circle cx="94" cy="95" r="3" fill="#fff"/><circle cx="132" cy="95" r="3" fill="#fff"/>
+ <path d="M104 112q6-5 12 0q-6 7-12 0z" fill="#ff7aa0" stroke="#3a2f5b" stroke-width="2"/>${mouth}
+ <g transform="translate(150 212)"><circle r="17" fill="#fff" stroke="#22264a" stroke-width="3"/><path d="M0-7l6.6 4.8-2.5 7.8h-8.2l-2.5-7.8z" fill="#22264a"/><path d="M0-7V-17M6.6-2.2L16-5M4.1 5.6L10 13.5M-4.1 5.6L-10 13.5M-6.6-2.2L-16-5" stroke="#22264a" stroke-width="2"/></g>`;
+}
+
+/* ---------- съдържание: букви ---------- */
+const SOUND={А:'а',Б:'бъ',В:'въ',Г:'гъ',Д:'дъ',Е:'е',Ж:'жъ',З:'зъ',И:'и',Й:'и кратко',К:'къ',Л:'лъ',М:'мъ',Н:'нъ',О:'о',П:'пъ',Р:'ръ',С:'съ',Т:'тъ',У:'у',Ф:'фъ',Х:'хъ',Ц:'цъ',Ч:'чъ',Ш:'шъ',Щ:'щъ',Ъ:'ъ',Ь:'ер малък',Ю:'ю',Я:'я'};
+const ABC=Object.keys(SOUND);
+const LW={
+ А:['АВТОБУС🚌','АНАНАС🍍','АКУЛА🦈'],Б:['БАНАН🍌','БАЛОН🎈','БУХАЛ🦉','БЕБЕ👶'],В:['ВЛАК🚂','ВЪЛК🐺','ВУЛКАН🌋','ВРАТА🚪'],
+ Г:['ГЪБА🍄','ГРОЗДЕ🍇','ГОРИЛА🦍','ГИТАРА🎸'],Д:['ДИНОЗАВЪР🦕','ДЕЛФИН🐬','ДЪРВО🌳','ДЪЖД🌧️'],Е:['ЕДИНОРОГ🦄','ЕЛХА🎄','ЕЛЕН🦌'],
+ Ж:['ЖАБА🐸','ЖИРАФ🦒'],З:['ЗАЙЧЕ🐰','ЗЕБРА🦓','ЗВЕЗДА⭐','ЗМИЯ🐍'],И:['ИГРАЧКА🧸','ИГЛА🪡','ИЗГРЕВ🌅'],
+ К:['КОТКА🐱','КУЧЕ🐶','КРАВА🐄','КЕНГУРУ🦘','КОЛА🚗'],Л:['ЛЪВ🦁','ЛУНА🌙','ЛИМОН🍋','ЛИСИЦА🦊'],М:['МАЙМУНА🐒','МЕЧКА🐻','МОРКОВ🥕','МИШКА🐭'],
+ Н:['НОС👃','НОЖИЦА✂️','НОТА🎵'],О:['ОКТОПОД🐙','ОБЛАК☁️','ОВЦА🐑','ОРЕЛ🦅'],П:['ПИЛЕ🐥','ПИЦА🍕','ПИНГВИН🐧','ПЕПЕРУДА🦋'],
+ Р:['РИБА🐟','РАКЕТА🚀','РОЗА🌹','РОБОТ🤖'],С:['СЛЪНЦЕ☀️','СЛОН🐘','СОВА🦉','СНЕЖКО⛄'],Т:['ТОПКА⚽','ТИГЪР🐯','ТОРТА🎂','ТИКВА🎃'],
+ У:['УХО👂','УЧИЛИЩЕ🏫','УСМИВКА😊'],Ф:['ФЛАМИНГО🦩','ФЕНЕР🔦','ФОКА🦭'],Х:['ХЛЯБ🍞','ХАМСТЕР🐹','ХЕЛИКОПТЕР🚁','ХИПОПОТАМ🦛'],
+ Ц:['ЦВЕТЕ🌸','ЦИРК🎪','ЦИГУЛКА🎻'],Ч:['ЧАДЪР☂️','ЧАСОВНИК⏰','ЧЕРЕША🍒','ЧОРАП🧦'],Ш:['ШАПКА🧢','ШОКОЛАД🍫','ШАЛ🧣','ШЕЙНА🛷'],
+ Щ:['ЩИТ🛡️'],Ю:['ЮБКА👗'],Я:['ЯБЪЛКА🍎','ЯЙЦЕ🥚','ЯГОДА🍓','ЯХТА⛵']};
+const split=s=>{const m=s.match(/^([А-ЯЁ\-]+)(.+)$/u);return{w:m[1].replace(/-/g,''),syl:m[1].split('-'),e:m[2]}};
+const WORDS=Object.entries(LW).flatMap(([l,a])=>a.map(x=>({...split(x),l})));
+const FIRST=Object.keys(LW).filter(l=>LW[l].length>=2);
+
+function weakLetter(pool){
+ const w=pool.map(l=>{const s=P.lt[l];return !s?3:1+4*(1-s.ok/Math.max(1,s.n))});
+ let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<pool.length;i++){r-=w[i];if(r<=0)return pool[i]}return pool[0];
+}
+
+/* ---------- съдържание: четене ---------- */
+const W1=['ДОМ🏠','СОК🧃','НОС👃','ЛЪВ🦁','КОН🐴','РАК🦀','ЗЪБ🦷','МЕД🍯','О-КО👁️','У-ХО👂','ЛУК🧅','ГОЛ🥅','ЧАЙ🍵','СОМ🐟'].map(split);
+const W2=['РИ-БА🐟','ЖА-БА🐸','ЛУ-НА🌙','КО-ЛА🚗','ЛА-МА🦙','ПА-ТЕ🦆','ПИ-ЛЕ🐥','ПИ-ЦА🍕','РО-ЗА🌹','СО-ВА🦉','ВО-ДА💧','ГЪ-БА🍄','ФО-КА🦭','КУ-ЧЕ🐶','МЕ-ЧЕ🧸','ДИ-НЯ🍉','ЛИ-СА🦊','ЗИ-МА❄️'].map(split);
+const W3=['ТОП-КА⚽','КОТ-КА🐱','ЗАЙ-ЧЕ🐰','ШАП-КА🧢','ТОР-ТА🎂','РА-КЕ-ТА🚀','ДЕЛ-ФИН🐬','Я-БЪЛ-КА🍎','ДИ-НО-ЗА-ВЪР🦕','ФУТ-БОЛ🏟️','ВРА-ТАР🧤','ПИН-ГВИН🐧','МАЙ-МУ-НА🐒','КЕН-ГУ-РУ🦘','ХАМ-СТЕР🐹','МОР-КОВ🥕','СЛОН-ЧЕ🐘'].map(split);
+const SENT=[['ЗАЙЧЕТО ЯДЕ МОРКОВ.','🐰🥕'],['КОТКАТА СПИ.','🐱💤'],['МОМЧЕТО РИТА ТОПКА.','👦⚽'],['РИБКАТА ПЛУВА.','🐟🌊'],['ДИНОЗАВЪРЪТ Е ГОЛЯМ.','🦕🌴'],['ПТИЧКАТА ЛЕТИ.','🐦☁️'],['ПАДА СНЯГ.','❄️⛄'],['МАМА ЧЕТЕ КНИГА.','👩📖'],['КУЧЕТО ЛАЕ.','🐶🔊'],['ЛУНАТА СВЕТИ.','🌙⭐'],['ВЛАКЪТ ПЪТУВА.','🚂🛤️'],['ВРАТАРЯТ ХВАЩА ТОПКАТА.','🧤⚽'],['ВАЛИ ДЪЖД.','🌧️☂️'],['РАКЕТАТА ЛЕТИ КЪМ ЛУНАТА.','🚀🌙']];
+const CONS=['М','Н','Л','П','Т','С','К','Б','Д','В','Р','З'],VOW=['А','О','У','Е','И','Ъ'];
+
+/* ---------- съдържание: числа ---------- */
+const THINGS=[{e:'⚽',q:'Колко топки виждаш?'},{e:'🐰',q:'Колко зайчета виждаш?'},{e:'🦕',q:'Колко динозавъра виждаш?'},{e:'🥕',q:'Колко моркова виждаш?'},{e:'⭐',q:'Колко звезди виждаш?'},{e:'🍎',q:'Колко ябълки виждаш?'}];
+const NUMW=['нула','едно','две','три','четири','пет','шест','седем','осем','девет','десет'];
+const NUMM=['нула','един','два','три','четири','пет','шест','седем','осем','девет','десет'];
+const PAIRS=[['⚽','🏀'],['🐰','🥕'],['🦖','🦕'],['⭐','🌙'],['🍎','🍌'],['🟥','🟦']];
+const SHAPES={кръг:'кръга',триъгълник:'триъгълника',квадрат:'квадрата',правоъгълник:'правоъгълника'};
+
+/* ---------- „Знаеш ли?“ ---------- */
+const FACTS=[
+ ['🦖','Тиранозавърът имал зъби, дълги колкото банан.','Какво ядял тиранозавърът?',['месо','трева','бонбони'],0],
+ ['🦕','Диплодокът бил по-дълъг от два автобуса, наредени един след друг.','Диплодокът бил…',['много дълъг','колкото котка','колкото мравка'],0],
+ ['🦕','Трицератопсът имал три рога на главата си. „Три“ е в името му!','Колко рога имал трицератопсът?',['3','1','5'],0],
+ ['🦕','Стегозавърът бил голям колкото автобус, а мозъкът му – колкото орех.','Мозъкът на стегозавъра бил…',['малък','огромен','квадратен'],0],
+ ['🐣','Всички динозаври се излюпвали от яйца – като пиленцата днес.','От какво се излюпвали динозаврите?',['от яйца','от цветя','от камъни'],0],
+ ['🐦','Птиците са роднини на динозаврите. Кокошката е далечна братовчедка на тиранозавъра!','Кои животни са роднини на динозаврите?',['птиците','рибите','пеперудите'],0],
+ ['🦴','Знаем за динозаврите, защото хората намират кости в скалите. Те се казват вкаменелости.','Как научаваме за динозаврите?',['от костите им в скалите','от снимки','от телевизията'],0],
+ ['🐰','Зъбите на зайчето растат през целия му живот. Затова то гризе, за да не станат много дълги.','Защо зайчето гризе?',['за да не станат зъбите много дълги','защото е тъжно','за да пее'],0],
+ ['🐰','Зайчето вижда почти навсякъде около себе си, без да обръща главата си.','Зайчето вижда…',['почти навсякъде около себе си','само напред','нищо'],0],
+ ['🌾','Най-хубавата храна за зайчето е сено и трева. Морковът е само за почерпка.','Каква храна трябва да яде зайчето най-много?',['сено и трева','бонбони','пица'],0],
+ ['🐰','Когато е много щастливо, зайчето подскача и се извива във въздуха!','Какво прави щастливото зайче?',['подскача','плаче','спи'],0],
+ ['⚽','Футболният мач трае 90 минути. Той има две полувремена по 45 минути.','Колко полувремена има един мач?',['2','5','10'],0],
+ ['🧤','Във футбола само вратарят може да хваща топката с ръце – и то само в своето наказателно поле.','Кой може да хваща топката с ръце?',['вратарят','всички','никой'],0],
+ ['👕','Всеки отбор има 11 играчи на терена – заедно с вратаря.','Колко играчи има един отбор на терена?',['11','3','20'],0],
+ ['🇦🇷','Лионел Меси е роден в Аржентина. В националния отбор на Аржентина играе с номер 10.','С кой номер играе Меси за Аржентина?',['10','1','99'],0],
+ ['🏆','Меси спечели Световното първенство с отбора на Аржентина през 2022 година.','Какво спечели Меси с Аржентина?',['Световното първенство','надбягване с коли','конкурс за песни'],0],
+ ['💪','Като малък Меси бил по-дребен от другите деца. Но тренирал всеки ден и станал един от най-добрите футболисти.','Какво правел Меси като малък?',['тренирал всеки ден','само спял','не играел'],0],
+ ['🟨','Жълтият картон е предупреждение. При червен картон играчът трябва да напусне мача.','Какво значи червеният картон?',['играчът излиза от мача','играчът печели','почивка'],0],
+ ['☀️','Слънцето е звезда – най-близката звезда до нас.','Какво е Слънцето?',['звезда','планета','лампа'],0],
+ ['🌙','Луната не свети сама. Тя отразява светлината на Слънцето – като огледало.','Откъде идва светлината на Луната?',['от Слънцето','от лампа','от звездите'],0],
+ ['👣','На Луната са стъпвали хора. Стъпките им още стоят там, защото няма вятър, който да ги изтрие.','Защо стъпките на Луната не изчезват?',['защото там няма вятър','защото са от лепило','защото вали'],0],
+ ['🌍','Земята се върти. Затова имаме ден и нощ.','Защо има ден и нощ?',['защото Земята се върти','защото Луната спи','защото гасим лампата'],0],
+ ['🐙','Октоподът има осем пипала и три сърца!','Колко пипала има октоподът?',['8','2','100'],0],
+ ['⭐','Морската звезда няма мозък – и пак се справя!','Какво няма морската звезда?',['мозък','цвят','форма'],0],
+ ['🐋','Синият кит е най-голямото животно на Земята. Той диша въздух като нас.','Кое е най-голямото животно?',['синият кит','слонът','жирафът'],0],
+ ['🧽','Морската гъба е животно, а не растение! Тя живее на дъното на морето.','Морската гъба е…',['животно','камък','растение'],0],
+ ['🐬','Делфините спят с половината си мозък, а другата половина остава будна.','Как спят делфините?',['с половин мозък','с отворена уста','на дърво'],0],
+ ['❤️','Сърцето ти е голямо колкото твоя юмрук.','Колко е голямо сърцето ти?',['колкото юмрука ти','колкото диня','колкото грахче'],0],
+ ['🤧','Когато кихаш, очите ти се затварят сами.','Какво правят очите, когато кихаш?',['затварят се','стават сини','светят'],0],
+ ['🦒','Жирафът има много дълъг тъмен език. С него къса листа от високите дървета.','С какво жирафът къса листата?',['с езика си','с опашката си','с ушите си'],0],
+ ['🐧','Пингвините не могат да летят, но плуват много бързо.','Какво умеят пингвините?',['да плуват бързо','да летят високо','да пеят песни'],0],
+ ['🦔','Таралежът има хиляди бодли. Когато се уплаши, се свива на топка.','Какво прави таралежът, когато се уплаши?',['свива се на топка','лае','лети'],0],
+ ['⚡','Има риба, която може да прави ток! Казва се електрическа змиорка.','Какво може електрическата змиорка?',['да прави ток','да лети','да говори'],0],
+ ['🦎','Хамелеонът може да сменя цвета си.','Какво може хамелеонът?',['да сменя цвета си','да кара колело','да пише'],0],
+ ['🎮','Компютърните игри се правят от програмисти. Те пишат команди за компютъра – това се нарича код.','Как се казват хората, които правят игри?',['програмисти','готвачи','пилоти'],0],
+ ['🧱','Големите къщи и замъци в игрите се строят от малки блокчета – точно като от конструктор.','От какво се строят замъците в игрите?',['от малки блокчета','от пясък','от вода'],0]];
+
+/* ---------- албум: карти с динозаври ---------- */
+const DINOS=[
+ ['trex','Тиранозавър','🦖','12 м','месо','Един от най-големите месоядни динозаври.','#ffb38a'],
+ ['tric','Трицератопс','🦕','9 м','растения','Пазел се с три рога и голяма яка.','#ffe17a'],
+ ['steg','Стегозавър','🦕','9 м','растения','Имал плочи на гърба и шипове на опашката.','#a8e6a1'],
+ ['dipl','Диплодок','🦕','26 м','растения','С дългата си шия стигал високите листа.','#9fd4ff'],
+ ['brah','Брахиозавър','🦕','22 м','растения','Бил висок колкото четириетажна къща.','#c9b8ff'],
+ ['velo','Велоцираптор','🦖','2 м','месо','Бил малък, бърз и имал пера.','#ffb3c7'],
+ ['spin','Спинозавър','🦖','14 м','риба','Имал „платно“ на гърба и ловял риба.','#7fe0d0'],
+ ['anky','Анкилозавър','🦕','7 м','растения','Опашката му завършвала с костен чук.','#e0c58f'],
+ ['para','Паразауролоф','🦕','9 м','растения','С тръбата на главата си свирел силни звуци.','#ffd0a0'],
+ ['igua','Игуанодон','🦕','10 м','растения','На палеца си имал остър шип.','#b8f0c0'],
+ ['pter','Птеранодон','🦅','7 м крила','риба','Летял над морето. Не е динозавър, а летящ гущер.','#bcd8ff'],
+ ['mosa','Мозазавър','🐊','15 м','риба','Плувал в моретата. Не е динозавър, а морски гущер.','#8fc8e8']];
+
+/* ---------- нива на уменията ---------- */
+const SKN={'let.first':'Първи звук (картинка)','let.which':'Първа буква на дума','let.find':'Чуй и намери буквата','read.syl':'Срички','read.word':'Чета думи','read.build':'Сглобявам думи','read.sent':'Чета изречения','mat.count':'Броене','mat.add':'Събиране','mat.sub':'Изваждане','mat.cmp':'Сравняване','mat.next':'Преди и след','mat.pattern':'Закономерности','mat.shape':'Фигури','mat.story':'Задачи с история','fact':'Знаеш ли?'};
+const sk=k=>(P.sk[k]=P.sk[k]||{lv:1,st:0,wr:0,ok:0,n:0});
+const lv=k=>sk(k).lv;
+function record(k,ok,letter){
+ const s=sk(k);s.n++;if(ok){s.ok++;s.st++;s.wr=0;if(s.st>=3&&s.lv<3){s.lv++;s.st=0}}else{s.st=0;s.wr++;if(s.wr>=2&&s.lv>1){s.lv--;s.wr=0}}
+ if(letter){const t=(P.lt[letter]=P.lt[letter]||{ok:0,n:0});t.n++;if(ok)t.ok++}
+ const d=day();d.n++;P.log.push([Date.now(),k,ok?1:0]);if(P.log.length>600)P.log=P.log.slice(-600);save();
+}
+
+/* ---------- генератори на задачи ---------- */
+const emoOpt=(e,ok,lab)=>({h:`<span>${e}</span>${lab?`<small>${lab}</small>`:''}`,ok});
+const numOpts=(ans,lo=0,hi=10)=>{const s=new Set([ans]);let g=0;while(s.size<3&&g++<50){const v=ans+pick([-2,-1,1,2,3]);if(v>=lo&&v<=hi)s.add(v)}return shuf([...s]).map(v=>({h:String(v),ok:v===ans}))};
+const grp=(e,n,gone=0)=>`<div class="grp">${Array.from({length:n},(_,i)=>`<span class="emo${i>=n-gone?' gone':''}">${e}</span>`).join('')}</div>`;
+const nounCount=(n,one,many)=>n===1?'1 '+one:n+' '+many;
+
+const G={
+ 'let.first'(){const l=weakLetter(FIRST),t=pick(WORDS.filter(w=>w.l===l));const others=shuf(WORDS.filter(w=>w.l!==l&&w.e!==t.e));const o=[t];for(const w of others){if(o.length>=3)break;if(!o.some(x=>x.l===w.l))o.push(w)}
+  return{sk:'let.first',lt:l,q:`Коя картинка започва със звука <b>„${SOUND[l]}“</b>?`,say:`Коя картинка започва със звука ${SOUND[l]}?`,stage:`<span class="big">${l}</span>`,opts:shuf(o).map(w=>({...emoOpt(w.e,w===t),after:w.w})),after:t.w}},
+ 'let.which'(){const l=weakLetter(FIRST),t=pick(WORDS.filter(w=>w.l===l));const ls=shuf(ABC.filter(x=>x!==l&&x!=='Ь'&&x!=='Ъ')).slice(0,lv('let.which')>1?3:2);
+  return{sk:'let.which',lt:l,q:'С коя буква започва думата?',say:`С коя буква започва думата ${t.w}?`,stage:`<span class="pic">${t.e}</span>`,opts:shuf([l,...ls]).map(x=>({h:x,ok:x===l})),cols:lv('let.which')>1?4:3,after:t.w}},
+ 'let.find'(){const l=weakLetter(ABC.filter(x=>x!=='Ь')),n=lv('let.find')>1?4:3;const ls=shuf(ABC.filter(x=>x!==l&&x!=='Ь')).slice(0,n-1);
+  return{sk:'let.find',lt:l,q:'Чуй и намери буквата',say:`Намери буквата ${SOUND[l]}`,stage:'<span class="pic">👂</span>',opts:shuf([l,...ls]).map(x=>({h:x,ok:x===l})),cols:n,after:SOUND[l]}},
+ 'read.syl'(){const c=pick(CONS),v=pick(VOW),t=c+v;const L=lv('read.syl');const set=new Set([t]);let g=0;
+  while(set.size<3&&g++<40){set.add(L===1?pick(CONS.filter(x=>x!==c))+pick(VOW):(Math.random()<.5?c+pick(VOW):pick(CONS)+v))}
+  return{sk:'read.syl',q:'Чуй сричката и я намери',say:`Намери сричката ${t}`,stage:'<span class="pic">👂</span>',opts:shuf([...set]).map(x=>({h:x,ok:x===t})),after:t}},
+ 'read.word'(){const L=lv('read.word'),list=L===1?W1:L===2?W2:W3,t=pick(list);const o=[t,...shuf(list.filter(w=>w.e!==t.e&&w.w!==t.w)).slice(0,2)];
+  return{sk:'read.word',q:'Прочети думата и избери картинката',say:'Прочети думата и избери картинката',stage:`<span class="word">${t.w}</span>`,opts:shuf(o).map(w=>emoOpt(w.e,w===t)),hint:t.syl.join(' - '),after:t.w}},
+ 'read.build'(){const L=lv('read.build'),list=L<3?W2:W3,t=pick(list);let tiles=t.syl.slice();if(L>1){tiles.push(pick(CONS)+pick(VOW))}
+  return{sk:'read.build',build:true,q:'Нареди сричките, за да стане думата',say:`Нареди думата ${t.w}`,stage:`<span class="pic">${t.e}</span>`,target:t.syl,tiles:shuf(tiles),after:t.w}},
+ 'read.sent'(){const t=pick(SENT),o=[t,...shuf(SENT.filter(s=>s!==t)).slice(0,2)];
+  return{sk:'read.sent',q:'Прочети и избери картинката',say:'Прочети изречението и избери картинката',stage:`<span class="sent">${t[0]}</span>`,opts:shuf(o).map(s=>({h:s[1],ok:s===t})),hint:t[0],after:t[0]}},
+ 'mat.count'(){const L=lv('mat.count'),n=L===1?1+rnd(5):3+rnd(8),t=pick(THINGS);
+  return{sk:'mat.count',q:t.q,say:t.q,stage:grp(t.e,n),opts:numOpts(n,1,10),after:NUMW[n]}},
+ 'mat.add'(){const L=lv('mat.add'),max=L===1?5:10,a=1+rnd(max-1),b=1+rnd(max-a),s=a+b,t=pick(THINGS);
+  const st=L<3?`${grp(t.e,a)}<span class="op">+</span>${grp(t.e,b)}`:`<span class="big">${a} + ${b}</span>`;
+  return{sk:'mat.add',q:L<3?`${a} + ${b} = ?`:'Колко прави?',say:`${NUMW[a]} плюс ${NUMW[b]} прави колко?`,stage:st,opts:numOpts(s,0,10),after:`${NUMW[a]} плюс ${NUMW[b]} прави ${NUMW[s]}`}},
+ 'mat.sub'(){const L=lv('mat.sub'),max=L===1?5:10,a=2+rnd(max-1),b=1+rnd(a-1),r=a-b,t=pick(THINGS);
+  return{sk:'mat.sub',q:L<3?`${a} − ${b} = ?`:'Колко прави?',say:`${NUMW[a]} минус ${NUMW[b]} прави колко?`,stage:L<3?grp(t.e,a,b):`<span class="big">${a} − ${b}</span>`,opts:numOpts(r,0,10),after:`${NUMW[a]} минус ${NUMW[b]} прави ${NUMW[r]}`}},
+ 'mat.cmp'(){const L=lv('mat.cmp');let a=1+rnd(10),b=1+rnd(10);if(L<3)while(b===a)b=1+rnd(10);
+  if(L===1){const t=pick(THINGS);return{sk:'mat.cmp',q:'Къде има повече?',say:'Къде има повече?',stage:'',opts:[{h:grp(t.e,a),ok:a>b,raw:1},{h:grp(t.e,b),ok:b>a,raw:1}],cols:2}}
+  if(L===2)return{sk:'mat.cmp',q:'Кое число е по-голямо?',say:'Кое число е по-голямо?',stage:'',opts:[{h:a,ok:a>b},{h:b,ok:b>a}],cols:2,after:`${NUMW[Math.max(a,b)]} е по-голямо`};
+  const s=a>b?'>':a<b?'<':'=';return{sk:'mat.cmp',q:'Кой знак липсва?',say:'Кой знак липсва? По-голямо, по-малко или равно?',stage:`<span class="big">${a} ? ${b}</span>`,opts:['>','<','='].map(x=>({h:x,ok:x===s}))}},
+ 'mat.next'(){const L=lv('mat.next');
+  if(L===1){const n=rnd(10);return{sk:'mat.next',q:`Кое число идва след ${n}?`,say:`Кое число идва след ${NUMW[n]}?`,stage:`<span class="big">${n} → ?</span>`,opts:numOpts(n+1,0,10),after:NUMW[n+1]}}
+  if(L===2){const n=1+rnd(10);return{sk:'mat.next',q:`Кое число е преди ${n}?`,say:`Кое число е преди ${NUMW[n]}?`,stage:`<span class="big">? → ${n}</span>`,opts:numOpts(n-1,0,10),after:NUMW[n-1]}}
+  const s=rnd(7),m=1+rnd(2),seq=[s,s+1,s+2,s+3].map((v,i)=>i===m?'?':v);return{sk:'mat.next',q:'Кое число липсва?',say:'Кое число липсва?',stage:`<span class="big">${seq.join(' ')}</span>`,opts:numOpts(s+m,0,10),after:NUMW[s+m]}},
+ 'mat.pattern'(){const L=lv('mat.pattern'),[a,b]=pick(PAIRS),c=pick(['🍓','🌟','🐸','🚗'].filter(x=>x!==a&&x!==b));const unit=L===1?[a,b]:L===2?[a,b,b]:[a,b,c];const seq=[];for(let i=0;i<7;i++)seq.push(unit[i%unit.length]);const ans=seq[6];
+  return{sk:'mat.pattern',q:'Какво идва после?',say:'Какво идва после?',stage:`<div class="grp" style="max-width:none">${seq.slice(0,6).map(x=>`<span class="emo">${x}</span>`).join('')}<span class="emo">❓</span></div>`,opts:shuf([...new Set([a,b,c])]).map(x=>({h:x,ok:x===ans}))}},
+ 'mat.shape'(){const ks=Object.keys(SHAPES),t=pick(ks),cols=shuf(['#ff5a4e','#3d8bff','#ffc93c','#22b35e']);
+  return{sk:'mat.shape',q:`Намери ${SHAPES[t]}`,say:`Намери ${SHAPES[t]}`,stage:'',opts:shuf(ks).map((k,i)=>({h:shapeSVG(k,cols[i]),ok:k===t,raw:1})),cols:4,after:t}},
+ 'mat.story'(){const L=lv('mat.story'),N=P.name||'Детето',M=P.mascot;const max=L===1?5:10;const a=2+rnd(max-2),b=1+rnd(Math.min(a-1,max-a)||1);
+  const T=[
+   ()=>({t:`${N} вкара ${nounCount(a,'гол','гола')} в първото полувреме и ${nounCount(b,'гол','гола')} във второто. Колко гола вкара общо?`,e:'⚽',add:1}),
+   ()=>({t:`${M} има ${nounCount(a,'морков','моркова')}. Изяде ${b}. Колко моркова останаха?`,e:'🥕',add:0}),
+   ()=>({t:`На поляната пасат ${nounCount(a,'динозавър','динозавъра')}. Дойдоха още ${b}. Колко динозавъра има сега?`,e:'🦕',add:1}),
+   ()=>({t:`В мрежата има ${nounCount(a,'топка','топки')}. Треньорът взе ${b}. Колко топки останаха?`,e:'⚽',add:0}),
+   ()=>({t:`${nounCount(a,'зайче','зайчета')} си играят. ${b} от тях отидоха да спят. Колко зайчета останаха?`,e:'🐰',add:0})];
+  const s=pick(T)(),r=s.add?a+b:a-b;if(r>10||r<0)return G['mat.add']();
+  return{sk:'mat.story',q:esc(s.t),say:s.t,stage:L<3?(s.add?`${grp(s.e,a)}<span class="op">+</span>${grp(s.e,b)}`:grp(s.e,a,b)):'',opts:numOpts(r,0,10),after:NUMW[r]}},
+ 'fact'(){const unseen=FACTS.map((f,i)=>i).filter(i=>!P.factsSeen.includes(i));const i=unseen.length?pick(unseen):rnd(FACTS.length),f=FACTS[i];
+  if(!P.factsSeen.includes(i)){P.factsSeen.push(i);save()}
+  return{sk:'fact',q:f[2],say:f[1]+' '+f[2],pre:`<div class="fact"><span class="pic">${f[0]}</span><span>${f[1]}</span></div>`,stage:'',opts:shuf(f[3].map((x,j)=>({h:x,ok:j===f[4]}))),txt:1,cols:f[3].some(x=>x.length>14)?1:3}}
+};
+function shapeSVG(k,c){const inner={кръг:`<circle cx="50" cy="50" r="38" fill="${c}"/>`,триъгълник:`<path d="M50 10L90 88H10z" fill="${c}"/>`,квадрат:`<rect x="15" y="15" width="70" height="70" rx="4" fill="${c}"/>`,правоъгълник:`<rect x="5" y="28" width="90" height="46" rx="4" fill="${c}"/>`}[k];return`<svg viewBox="0 0 100 100" width="80" height="80">${inner}</svg>`}
+
+const AREAS={
+ letters:{t:'Букви',k:['let.first','let.which','let.find']},
+ reading:{t:'Чета',k:()=>['read.syl','read.word','read.build'].concat(lv('read.word')>=2?['read.sent']:[])},
+ math:{t:'Числа',k:['mat.count','mat.add','mat.sub','mat.cmp','mat.next','mat.pattern','mat.shape','mat.story']},
+ facts:{t:'Знаеш ли?',k:['fact']}};
+const keysOf=a=>typeof AREAS[a].k==='function'?AREAS[a].k():AREAS[a].k;
+
+/* ---------- изгледи ---------- */
+const views=['home','quiz','page'];
+function show(v){views.forEach(x=>$(x).classList.toggle('hidden',x!==v));$('homeBtn').classList.toggle('hidden',v==='home');window.scrollTo(0,0)}
+function refreshTop(){$('goalsToday').textContent=day().g;$('cardsCount').textContent=P.cards.length}
+
+function home(){
+ refreshTop();
+ $('hello').textContent=P.name?`Здравей, ${P.name}!`:'Здравей!';
+ $('heroBunny').innerHTML=bunny('happy');
+ const done=day().m>0;
+ $('mascotSay').textContent=done?`${P.mascot}: Браво! Днешната карта е твоя. Искаш ли още?`:`${P.mascot}: Хайде на мач!`;
+ $('matchSub').textContent=done?'Още един мач · печелиш голове':'8 задачи · печелиш карта с динозавър';
+ show('home');
+}
+
+/* ---------- игра ---------- */
+let S=null;
+function startMatch(){
+ const plan=shuf(['let.first',pick(['let.which','let.find']),pick(['read.syl','read.word']),pick(lv('read.word')>=2?['read.build','read.sent','read.word']:['read.build','read.word']),'mat.count',pick(['mat.add','mat.sub','mat.story']),pick(['mat.cmp','mat.next','mat.pattern','mat.shape']),'fact']);
+ S={kind:'match',plan,i:0,goals:0,res:[]};next();
+}
+function startArea(a){const ks=keysOf(a);S={kind:a,plan:Array.from({length:6},()=>pick(ks)),i:0,goals:0,res:[]};next()}
+function next(){
+ if(S.i>=S.plan.length)return finish();
+ S.q=G[S.plan[S.i]]();S.tries=0;S.done=false;S.built=[];renderQ();show('quiz');setTimeout(()=>say(S.q.say),250);
+}
+function dots(){$('dots').innerHTML=S.plan.map((_,i)=>`<span class="dot ${S.res[i]===1?'g':S.res[i]===0?'m':''} ${i===S.i?'now':''}"></span>`).join('');$('qGoals').textContent='⚽ '+S.goals}
+function renderQ(){
+ const q=S.q;dots();
+ let body=`${q.pre||''}<div class="qt"><button class="say" id="sayBtn" aria-label="Чуй задачата">🔊</button><span>${q.q}</span></div><div class="stage">${q.stage||''}</div>`;
+ if(q.build){body+=`<div class="tiles2" id="slots">${q.target.map((_,i)=>`<span class="slot" data-i="${i}"></span>`).join('')}</div><div class="tiles2">${q.tiles.map((t,i)=>`<button class="syl" data-t="${i}">${t}</button>`).join('')}</div>`}
+ else body+=`<div class="opts ${q.cols===3?'c3s':''}" style="--c:${q.cols||q.opts.length}">${q.opts.map((o,i)=>`<button class="opt ${q.txt?'txt':''}" data-o="${i}">${o.h}</button>`).join('')}</div>`;
+ body+=`<button class="hint hidden" id="hintBtn">🔊 Помощ</button>`;
+ $('qcard').innerHTML=body;
+ $('sayBtn').onclick=()=>say(q.say);
+ $('hintBtn').onclick=()=>say(q.hint||q.after||q.say);
+ if(q.build){document.querySelectorAll('.syl').forEach(b=>b.onclick=()=>tapSyl(b))}
+ else document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b,q.opts[+b.dataset.o]));
+}
+function tapSyl(b){
+ if(S.done)return;const q=S.q,t=q.tiles[+b.dataset.t],need=q.target[S.built.length];
+ if(t===need){b.classList.add('used');document.querySelector(`.slot[data-i="${S.built.length}"]`).textContent=t;S.built.push(t);say(t);
+  if(S.built.length===q.target.length)win()}
+ else{S.tries++;b.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:350});chime(false);if(S.tries>=2)$('hintBtn').classList.remove('hidden')}
+}
+function answer(b,o){
+ if(S.done||b.classList.contains('no'))return;
+ if(o.ok){b.classList.add('ok');win()}
+ else{S.tries++;b.classList.add('no');chime(false);say('Опитай пак');if(S.q.hint||S.tries>=1)$('hintBtn').classList.remove('hidden')}
+}
+function win(){
+ S.done=true;const first=S.tries===0;record(S.q.sk,first,S.q.lt);S.res[S.i]=first?1:0;
+ if(first){S.goals++;day().g++;save();goalAnim();say((S.q.after?S.q.after+'. ':'')+pick(['Гол!','Браво!','Супер!','Точно така!']))}
+ else{chime(true);say((S.q.after?S.q.after+'. ':'')+'Браво, успя!')}
+ refreshTop();dots();
+ setTimeout(()=>{S.i++;next()},first?2300:1900);
+}
+function goalAnim(){const g=$('goal');g.classList.remove('hidden','on');void g.offsetWidth;g.classList.add('on');chime(true);setTimeout(()=>g.classList.add('hidden'),1500)}
+
+function finish(){
+ const d=day();let card=null;
+ if(S.kind==='match'){d.m++;if(d.m===1&&P.cards.length<DINOS.length){card=DINOS.find(x=>!P.cards.includes(x[0]));P.cards.push(card[0])}}
+ save();refreshTop();
+ const n=S.goals,tot=S.plan.length;
+ const msg=n===tot?'Перфектен мач!':n>=tot-2?'Страхотна игра!':'Добра тренировка!';
+ $('page').innerHTML=`<div class="end"><svg class="m" viewBox="0 0 220 250">${bunny('wow')}</svg><h2>${msg}</h2><p style="font-size:24px;font-weight:900">⚽ ${n} от ${tot} гола</p>
+  ${card?`<p style="font-weight:900;font-size:20px;margin-top:14px">Нова карта за албума!</p>${dinoCard(card)}`:''}
+  <div class="row"><button class="btn" id="again">Още веднъж</button><button class="btn alt" id="toHome">Към началото</button></div></div>`;
+ show('page');say(msg+(card?' Спечели нова карта: '+card[1]:''));
+ const k=S.kind;$('again').onclick=()=>k==='match'?startMatch():startArea(k);$('toHome').onclick=home;
+}
+const dinoCard=c=>`<div class="dcard" style="background:${c[6]}"><div class="e">${c[2]}</div><h3>${c[1]}</h3><div class="st"><span>📏 ${c[3]}</span><span>🍽️ ${c[4]}</span></div><p>${c[5]}</p></div>`;
+
+function album(){
+ $('page').innerHTML=`<h2 style="font-size:36px;margin:8px 0 14px">Моят албум · ${P.cards.length} от ${DINOS.length}</h2><p class="small" style="margin:0 0 14px">Всеки ден, в който изиграеш мача на деня, печелиш нова карта.</p>
+ <div class="album">${DINOS.map(c=>P.cards.includes(c[0])?`<button style="all:unset;cursor:pointer" data-d="${c[0]}">${dinoCard(c)}</button>`:'<div class="dcard lock">?</div>').join('')}</div>`;
+ show('page');
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const c=DINOS.find(x=>x[0]===b.dataset.d);say(`${c[1]}. Дълъг ${c[3].replace('м','метра')}. Яде ${c[4]}. ${c[5]}`)});
+}
+
+/* ---------- пиша: проследяване с пръст ---------- */
+function writeMenu(){
+ const digits=['0','1','2','3','4','5','6','7','8','9'];
+ $('page').innerHTML=`<h2 style="font-size:36px;margin:8px 0 6px">Пиша</h2><p class="small" style="margin:0 0 14px">Избери буква или цифра и я напиши с пръст върху нея.</p>
+ <div class="pick">${ABC.filter(x=>x!=='Ь').concat(digits).map(x=>`<button data-w="${x}">${x}${P.trace[x]?'<small style="display:block;font-size:12px">⭐'+P.trace[x]+'</small>':''}</button>`).join('')}</div>`;
+ show('page');document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>trace(b.dataset.w));
+}
+async function trace(ch){
+ $('page').innerHTML=`<div class="qt"><button class="say" id="sayT">🔊</button><span>Напиши <b>${ch}</b> с пръст</span></div>
+ <div class="canv" id="cv"><canvas id="gl"></canvas><canvas id="ink"></canvas></div>
+ <div class="row"><button class="btn alt" id="clr">Изтрий</button><button class="btn" id="chk">Готово</button><button class="btn alt" id="back">Друга буква</button></div><p class="note" id="tmsg"></p>`;
+ show('page');
+ const isD=/\d/.test(ch),spk=isD?NUMW[+ch]:'буквата '+SOUND[ch];
+ $('sayT').onclick=()=>say(spk);say('Напиши '+spk);
+ try{await document.fonts.load('900 300px Nunito')}catch(e){}
+ const box=$('cv'),gl=$('gl'),ink=$('ink'),dpr=Math.min(2,window.devicePixelRatio||1),W=box.clientWidth,CW=Math.round(W*dpr);
+ [gl,ink].forEach(c=>{c.width=c.height=CW});
+ const g=gl.getContext('2d'),k=ink.getContext('2d');g.scale(dpr,dpr);k.scale(dpr,dpr);
+ const font=`900 ${W*.78}px Nunito, sans-serif`;
+ const drawGuide=ctx=>{ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,W/2,W*.54)};
+ g.fillStyle='#9aa6c855';g.strokeStyle='#9aa6c8';g.lineWidth=3;g.setLineDash([10,8]);g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(ch,W/2,W*.54);g.strokeText(ch,W/2,W*.54);
+ k.lineWidth=W*.075;k.lineCap=k.lineJoin='round';k.strokeStyle=pick(['#ff5a4e','#3d8bff','#22b35e','#ff8a00']);
+ let down=false,last=null;
+ const pt=e=>{const r=ink.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ ink.onpointerdown=e=>{down=true;last=pt(e);ink.setPointerCapture(e.pointerId);k.beginPath();k.arc(last[0],last[1],k.lineWidth/2,0,7);k.fillStyle=k.strokeStyle;k.fill()};
+ ink.onpointermove=e=>{if(!down)return;const p=pt(e);k.beginPath();k.moveTo(last[0],last[1]);k.lineTo(p[0],p[1]);k.stroke();last=p};
+ ink.onpointerup=ink.onpointercancel=()=>{down=false};
+ $('clr').onclick=()=>{k.clearRect(0,0,W,W);$('tmsg').textContent=''};
+ $('back').onclick=writeMenu;
+ $('chk').onclick=()=>{
+  const m=document.createElement('canvas');m.width=m.height=W;const mc=m.getContext('2d');mc.fillStyle='#000';drawGuide(mc);
+  const md=mc.getImageData(0,0,W,W).data;const id=k.getImageData(0,0,CW,CW).data;
+  let L=0,cov=0,inkN=0,out=0;
+  for(let y=0;y<W;y+=4)for(let x=0;x<W;x+=4){const inL=md[(y*W+x)*4+3]>100;const ii=(Math.min(CW-1,Math.floor(y*dpr))*CW+Math.min(CW-1,Math.floor(x*dpr)))*4+3;const has=id[ii]>50;if(inL){L++;if(has)cov++}if(has){inkN++;if(!inL)out++}}
+  const c=cov/Math.max(1,L),o=out/Math.max(1,inkN);
+  if(c>.5&&o<.55){P.trace[ch]=(P.trace[ch]||0)+1;day().g++;record('write',true);goalAnim();say('Браво! Много красиво!');$('tmsg').textContent='⭐ Браво! Можеш да опиташ още веднъж или да избереш друга.';refreshTop()}
+  else{chime(false);say(c<=.5?'Още малко. Мини по цялата буква.':'Опитай да пишеш по линиите.');$('tmsg').textContent=c<=.5?'Мини с пръст по цялата буква.':'Опитай да пишеш по сивата буква.'}
+ };
+}
+
+/* ---------- за родители ---------- */
+function parentGate(){
+ const a=6+rnd(4),b=6+rnd(4);
+ $('page').innerHTML=`<div class="par"><h2>За родители</h2><div class="box"><label class="f" for="pg">Колко е ${a} × ${b}?</label><input class="t" id="pg" inputmode="numeric" autocomplete="off"><div class="row" style="justify-content:flex-start"><button class="btn" id="pgo">Влез</button></div></div></div>`;
+ show('page');$('pg').focus();
+ const go=()=>{if(+$('pg').value===a*b)parent();else{$('pg').value='';$('pg').placeholder='Опитай пак'}};
+ $('pgo').onclick=go;$('pg').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+function parent(){
+ const letters=ABC.filter(x=>x!=='Ь').map(l=>{const s=P.lt[l];const p=s&&s.n?s.ok/s.n:null;const bg=p===null?'var(--chip)':p>=.8?'#9ee6a8':p>=.5?'#ffe17a':'#ffb3a8';return`<span style="background:${bg};color:${p===null?'inherit':'#22264a'}">${l}<small>${s?s.ok+'/'+s.n:'–'}</small></span>`}).join('');
+ const rows=Object.keys(SKN).filter(k=>P.sk[k]).map(k=>{const s=P.sk[k],p=Math.round(100*s.ok/Math.max(1,s.n));return`<tr><td>${SKN[k]}</td><td class="n">ниво ${s.lv}/3</td><td style="width:30%"><div class="bar"><i style="width:${p}%"></i></div></td><td class="n">${p}% · ${s.n}</td></tr>`}).join('')||'<tr><td>Още няма решени задачи.</td></tr>';
+ const ds=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');ds.push([d.getDate(),P.days[key]||{g:0,n:0,m:0}])}
+ const mx=Math.max(5,...ds.map(x=>x[1].n));
+ $('page').innerHTML=`<div class="par"><h2>За родители</h2>
+ <div class="box"><h3 style="margin-top:0">Последните 14 дни</h3><p class="small">Височината е броят решени задачи за деня; ⚽ = изигран мач на деня.</p>
+  <div class="days">${ds.map(([,v])=>`<div title="${v.n} задачи, ${v.g} гола" style="height:${100*v.n/mx}%;${v.m?'':'opacity:.45'}"></div>`).join('')}</div>
+  <div class="days lab">${ds.map(([d,v])=>`<span>${d}${v.m?'<br>⚽':''}</span>`).join('')}</div></div>
+ <div class="box"><h3 style="margin-top:0">Букви (верни от първия опит / опити)</h3><p class="small">Зелено ≥ 80%, жълто 50–79%, розово под 50%. Слабите букви се падат по-често.</p><div class="lg">${letters}</div></div>
+ <div class="box"><h3 style="margin-top:0">Умения</h3><p class="small">Нивото се вдига след 3 верни подред и сваля след 2 грешни подред.</p><div style="overflow-x:auto"><table>${rows}</table></div></div>
+ <div class="box"><h3 style="margin-top:0">Настройки</h3>
+  <label class="f" for="nm">Име на детето (само на това устройство)</label><input class="t" id="nm" value="${esc(P.name)}" maxlength="20">
+  <label class="f" for="ms">Име на талисмана</label><input class="t" id="ms" value="${esc(P.mascot)}" maxlength="24">
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="sv">Запази</button><button class="btn alt" id="vt">🔊 Пробвай гласа</button></div>
+  <p class="small" id="vs"></p></div>
+ <div class="box"><h3 style="margin-top:0">Отчет</h3><p class="small">Копирай и го прати на Claude, за да нагласим нови задачи.</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="cp">Копирай отчета</button></div><textarea id="rep" class="hidden" readonly></textarea></div>
+ </div>`;
+ show('page');
+ $('vs').textContent=voice?`Глас: ${voice.name} (${voice.lang}).`:'Не е намерен български глас на това устройство. На iPad/iPhone: Настройки → Достъпност → Изговорено съдържание → Гласове → Български. На Android: Настройки → Синтез на говор → Google, език български.';
+ $('sv').onclick=()=>{P.name=$('nm').value.trim();P.mascot=$('ms').value.trim()||'Зайо Голчо';save();$('sv').textContent='Запазено ✓'};
+ $('vt').onclick=()=>say('Здравей! Аз съм '+P.mascot+'. Хайде да играем!');
+ $('cp').onclick=async()=>{const r=report();const t=$('rep');t.value=r;t.classList.remove('hidden');try{await navigator.clipboard.writeText(r);$('cp').textContent='Копирано ✓'}catch(e){t.select();$('cp').textContent='Маркирай и копирай текста'}};
+}
+function report(){
+ const since=Date.now()-7*864e5,wk=P.log.filter(x=>x[0]>=since);const by={};wk.forEach(([,k,o])=>{by[k]=by[k]||[0,0];by[k][0]+=o;by[k][1]++});
+ const weak=ABC.filter(l=>P.lt[l]&&P.lt[l].n>=3&&P.lt[l].ok/P.lt[l].n<.6);
+ return['Моята тетрадка – отчет за 7 дни ('+today()+')',
+  'Дни с мач на деня: '+Object.entries(P.days).filter(([d,v])=>new Date(d)>=new Date(since-864e5)&&v.m).length,
+  'Задачи: '+wk.length+', верни от първия опит: '+wk.filter(x=>x[2]).length,
+  ...Object.entries(by).map(([k,[o,n]])=>`- ${SKN[k]||k}: ${o}/${n}, ниво ${P.sk[k]?P.sk[k].lv:'-'}`),
+  'Слаби букви: '+(weak.join(', ')||'няма'),
+  'Написани букви/цифри: '+(Object.entries(P.trace).map(([c,n])=>c+'×'+n).join(' ')||'няма'),
+  'Карти в албума: '+P.cards.length+'/'+DINOS.length].join('\n');
+}
+
+/* ---------- връзки ---------- */
+$('homeBtn').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}home()};
+$('parentBtn').onclick=parentGate;
+$('matchBtn').onclick=startMatch;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const a=b.dataset.go;if(a==='album')album();else if(a==='write')writeMenu();else startArea(a)});
+SKN.write='Пиша с пръст';
+home();
+}
+</script>
+</body>
+</html>
