@@ -768,6 +768,13 @@
      "lesson": "lessons/mat-stepeni-ravni.json",
      "n": 49,
      "to": 52
+    },
+    {
+     "id": "mat-olimp",
+     "title": "Олимпиадни задачи",
+     "skills": [
+      "mat.olimp"
+     ]
     }
    ],
    "toc": {
