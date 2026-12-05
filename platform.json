@@ -775,6 +775,16 @@
      "skills": [
       "mat.olimp"
      ]
+    },
+    {
+     "id": "mat-racionalni-os",
+     "title": "Преговор: рационални числа, числова ос, противоположни числа, модул и сравняване (уроци 8–13)",
+     "skills": [
+      "mat.racos"
+     ],
+     "lesson": "lessons/mat-racionalni-os.json",
+     "n": 8,
+     "to": 13
     }
    ],
    "toc": {
@@ -1497,6 +1507,15 @@
      ],
      "lesson": "lessons/chp-tok.json",
      "n": 17
+    },
+    {
+     "id": "chp-provodnici",
+     "title": "Проводници и изолатори",
+     "skills": [
+      "chp.provod"
+     ],
+     "lesson": "lessons/chp-provodnici.json",
+     "n": 18
     }
    ],
    "toc": {
@@ -1904,6 +1923,15 @@
      ],
      "lesson": "lessons/geo-yam-strani.json",
      "n": 13
+    },
+    {
+     "id": "geo-sam-polozhenie",
+     "title": "Северна Америка: положение, големина, брегове",
+     "skills": [
+      "geo.sam.pol"
+     ],
+     "lesson": "lessons/geo-sam-polozhenie.json",
+     "n": 21
     }
    ],
    "toc": {
