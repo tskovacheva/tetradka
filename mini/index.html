@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2fa84f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Моята тетрадка</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
@@ -79,6 +82,8 @@ h1,h2{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
   <button class="tile" style="background:#ffb3c7" data-go="write"><b>✏️</b>Пиша</button>
   <button class="tile" style="background:#c9b8ff" data-go="facts"><b>💡</b>Знаеш ли?</button>
   <button class="tile" style="background:#ffc08a" data-go="album"><b>🦖</b>Албум</button>
+  <button class="tile" style="background:#7fe0d0" data-go="path"><b>🏆</b>Уроци</button>
+  <button class="tile" style="background:#b8f0c0" data-go="studio"><b>🎨</b>Студио</button>
  </div>
  <p class="note">Натисни 🔊, за да чуеш задачата.</p>
 </main>
@@ -162,6 +167,37 @@ h1,h2{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
 .pick button{min-height:64px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-size:30px;font-weight:900}
 .canv{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;border-radius:24px;background:var(--card);box-shadow:0 6px 0 var(--line);touch-action:none}
 .canv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:24px}
+</style>
+<style>
+.tf{display:grid;grid-template-columns:repeat(5,40px);gap:4px;padding:6px;border-radius:14px;background:var(--chip)}
+.tf span{width:40px;height:40px;border-radius:10px;border:3px solid var(--line);display:grid;place-items:center;font-size:24px;background:var(--card)}
+.story{font-size:clamp(20px,4vw,28px);font-weight:900;letter-spacing:.03em;line-height:1.5}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;width:100%}
+.pairs span{background:var(--chip);border-radius:14px;padding:6px;font-size:34px;font-weight:900}.pairs i{font-style:normal;color:var(--red);margin-left:6px}
+.path{position:relative;padding:10px 0 30px}
+.path::before{content:"";position:absolute;left:calc(26% + 44px);top:0;bottom:0;border-left:6px dashed #ffffff99}
+.node{position:relative;display:flex;align-items:center;gap:12px;margin-bottom:14px;max-width:100%}
+.ball{flex:none;width:88px;height:88px;border-radius:50%;box-shadow:0 6px 0 #0002,inset 0 -6px 0 #0001;display:grid;place-items:center;font-size:40px}
+.ball.locked{opacity:.75}
+.nt{font-weight:900;font-size:19px;background:var(--card);border-radius:12px;padding:4px 10px;display:inline-block}.stars{font-size:18px;margin-top:2px}
+@media(max-width:520px){.node{margin-left:0!important}.path::before{left:44px}}
+.smodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.sm{min-height:110px;border-radius:22px;background:var(--card);box-shadow:0 6px 0 var(--line);font-weight:900;font-size:19px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sm b{font-size:40px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pages button{background:#fff;border-radius:18px;padding:8px;box-shadow:0 5px 0 var(--line);color:#22264a;font-weight:800}
+.pages svg{width:100%;height:auto;display:block}
+.sbar{display:flex;align-items:center;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.board{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--line);background:#fff;touch-action:none}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}.board #lc{pointer-events:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px;align-items:center}
+.tl{min-height:64px;min-width:72px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tl b{font-size:26px}.tl.on,.sz.on{outline:4px solid var(--blue)}
+.sizes{display:flex;gap:6px;margin-left:auto}.sz{width:56px;height:56px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--line);display:grid;place-items:center}.sz i{border-radius:50%;background:var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.swc{height:52px;border-radius:14px;box-shadow:inset 0 0 0 3px #0002}.swc.on{outline:4px solid var(--blue);outline-offset:2px}.swc.st{background:var(--card);font-size:28px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal button{background:var(--card);border-radius:16px;padding:6px;box-shadow:0 4px 0 var(--line);font-size:14px;font-weight:800}.gal img{width:100%;border-radius:12px;display:block;margin-bottom:4px}
 </style>
 <main class="wrap hidden" id="page"></main>
 
@@ -321,9 +357,9 @@ const SKN={'let.first':'Първи звук (картинка)','let.which':'П�
 const sk=k=>(P.sk[k]=P.sk[k]||{lv:1,st:0,wr:0,ok:0,n:0});
 const lv=k=>sk(k).lv;
 function record(k,ok,letter){
- const s=sk(k);s.n++;if(ok){s.ok++;s.st++;s.wr=0;if(s.st>=3&&s.lv<3){s.lv++;s.st=0}}else{s.st=0;s.wr++;if(s.wr>=2&&s.lv>1){s.lv--;s.wr=0}}
+ const s=sk(k);s.n++;if(ok){s.ok++;s.st++;s.wr=0;if(s.st>=3&&s.lv<(MAXLV[k]||3)){s.lv++;s.st=0}}else{s.st=0;s.wr++;if(s.wr>=2&&s.lv>1){s.lv--;s.wr=0}}
  if(letter){const t=(P.lt[letter]=P.lt[letter]||{ok:0,n:0});t.n++;if(ok)t.ok++}
- const d=day();d.n++;P.log.push([Date.now(),k,ok?1:0]);if(P.log.length>600)P.log=P.log.slice(-600);save();
+ P.total=(P.total||0)+1;const d=day();d.n++;P.log.push([Date.now(),k,ok?1:0]);if(P.log.length>600)P.log=P.log.slice(-600);save();
 }
 
 /* ---------- генератори на задачи ---------- */
@@ -342,7 +378,7 @@ const G={
  'read.syl'(){const c=pick(CONS),v=pick(VOW),t=c+v;const L=lv('read.syl');const set=new Set([t]);let g=0;
   while(set.size<3&&g++<40){set.add(L===1?pick(CONS.filter(x=>x!==c))+pick(VOW):(Math.random()<.5?c+pick(VOW):pick(CONS)+v))}
   return{sk:'read.syl',q:'Чуй сричката и я намери',say:`Намери сричката ${t}`,stage:'<span class="pic">👂</span>',opts:shuf([...set]).map(x=>({h:x,ok:x===t})),after:t}},
- 'read.word'(){const L=lv('read.word'),list=L===1?W1:L===2?W2:W3,t=pick(list);const o=[t,...shuf(list.filter(w=>w.e!==t.e&&w.w!==t.w)).slice(0,2)];
+ 'read.word'(){const L=lv('read.word'),list=L===1?W1:L===2?W2:L===3?W3:W4,t=pick(list);const o=[t,...shuf(list.filter(w=>w.e!==t.e&&w.w!==t.w)).slice(0,2)];
   return{sk:'read.word',q:'Прочети думата и избери картинката',say:'Прочети думата и избери картинката',stage:`<span class="word">${t.w}</span>`,opts:shuf(o).map(w=>emoOpt(w.e,w===t)),hint:t.syl.join(' - '),after:t.w}},
  'read.build'(){const L=lv('read.build'),list=L<3?W2:W3,t=pick(list);let tiles=t.syl.slice();if(L>1){tiles.push(pick(CONS)+pick(VOW))}
   return{sk:'read.build',build:true,q:'Нареди сричките, за да стане думата',say:`Нареди думата ${t.w}`,stage:`<span class="pic">${t.e}</span>`,target:t.syl,tiles:shuf(tiles),after:t.w}},
@@ -383,9 +419,9 @@ const G={
 function shapeSVG(k,c){const inner={кръг:`<circle cx="50" cy="50" r="38" fill="${c}"/>`,триъгълник:`<path d="M50 10L90 88H10z" fill="${c}"/>`,квадрат:`<rect x="15" y="15" width="70" height="70" rx="4" fill="${c}"/>`,правоъгълник:`<rect x="5" y="28" width="90" height="46" rx="4" fill="${c}"/>`}[k];return`<svg viewBox="0 0 100 100" width="80" height="80">${inner}</svg>`}
 
 const AREAS={
- letters:{t:'Букви',k:['let.first','let.which','let.find']},
- reading:{t:'Чета',k:()=>['read.syl','read.word','read.build'].concat(lv('read.word')>=2?['read.sent']:[])},
- math:{t:'Числа',k:['mat.count','mat.add','mat.sub','mat.cmp','mat.next','mat.pattern','mat.shape','mat.story']},
+ letters:{t:'Букви',k:()=>['let.first','let.which','let.find'].concat(newSkills().filter(k=>k.startsWith('let.')))},
+ reading:{t:'Чета',k:()=>['read.syl','read.word','read.build'].concat(lv('read.word')>=2?['read.sent']:[],newSkills().filter(k=>k.startsWith('read.')))},
+ math:{t:'Числа',k:()=>['mat.count','mat.add','mat.sub','mat.cmp','mat.next','mat.pattern','mat.shape','mat.story'].concat(newSkills().filter(k=>k.startsWith('mat.')))},
  facts:{t:'Знаеш ли?',k:['fact']}};
 const keysOf=a=>typeof AREAS[a].k==='function'?AREAS[a].k():AREAS[a].k;
 
@@ -408,6 +444,7 @@ function home(){
 let S=null;
 function startMatch(){
  const plan=shuf(['let.first',pick(['let.which','let.find']),pick(['read.syl','read.word']),pick(lv('read.word')>=2?['read.build','read.sent','read.word']:['read.build','read.word']),'mat.count',pick(['mat.add','mat.sub','mat.story']),pick(['mat.cmp','mat.next','mat.pattern','mat.shape']),'fact']);
+ const ns=newSkills();if(ns.length){const slots=shuf(plan.map((k,i)=>i).filter(i=>plan[i]!=='fact')).slice(0,Math.min(3,ns.length+1));slots.forEach(i=>plan[i]=pick(ns))}
  S={kind:'match',plan,i:0,goals:0,res:[]};next();
 }
 function startArea(a){const ks=keysOf(a);S={kind:a,plan:Array.from({length:6},()=>pick(ks)),i:0,goals:0,res:[]};next()}
@@ -449,6 +486,7 @@ function win(){
 function goalAnim(){const g=$('goal');g.classList.remove('hidden','on');void g.offsetWidth;g.classList.add('on');chime(true);setTimeout(()=>g.classList.add('hidden'),1500)}
 
 function finish(){
+ if(S.kind==='lesson')return lessonEnd();
  const d=day();let card=null;
  if(S.kind==='match'){d.m++;if(d.m===1&&P.cards.length<DINOS.length){card=DINOS.find(x=>!P.cards.includes(x[0]));P.cards.push(card[0])}}
  save();refreshTop();
@@ -458,6 +496,7 @@ function finish(){
   ${card?`<p style="font-weight:900;font-size:20px;margin-top:14px">Нова карта за албума!</p>${dinoCard(card)}`:''}
   <div class="row"><button class="btn" id="again">Още веднъж</button><button class="btn alt" id="toHome">Към началото</button></div></div>`;
  show('page');say(msg+(card?' Спечели нова карта: '+card[1]:''));
+ syncPush({title:'Моята тетрадка: '+(S.kind==='match'?'Мач на деня':(AREAS[S.kind]?AREAS[S.kind].t:S.kind)),score:n,max:tot,kind:'mini'});
  const k=S.kind;$('again').onclick=()=>k==='match'?startMatch():startArea(k);$('toHome').onclick=home;
 }
 const dinoCard=c=>`<div class="dcard" style="background:${c[6]}"><div class="e">${c[2]}</div><h3>${c[1]}</h3><div class="st"><span>📏 ${c[3]}</span><span>🍽️ ${c[4]}</span></div><p>${c[5]}</p></div>`;
@@ -504,7 +543,7 @@ async function trace(ch){
   let L=0,cov=0,inkN=0,out=0;
   for(let y=0;y<W;y+=4)for(let x=0;x<W;x+=4){const inL=md[(y*W+x)*4+3]>100;const ii=(Math.min(CW-1,Math.floor(y*dpr))*CW+Math.min(CW-1,Math.floor(x*dpr)))*4+3;const has=id[ii]>50;if(inL){L++;if(has)cov++}if(has){inkN++;if(!inL)out++}}
   const c=cov/Math.max(1,L),o=out/Math.max(1,inkN);
-  if(c>.5&&o<.55){P.trace[ch]=(P.trace[ch]||0)+1;day().g++;record('write',true);goalAnim();say('Браво! Много красиво!');$('tmsg').textContent='⭐ Браво! Можеш да опиташ още веднъж или да избереш друга.';refreshTop()}
+  if(c>.5&&o<.55){P.trace[ch]=(P.trace[ch]||0)+1;day().g++;record('write',true);goalAnim();say('Браво! Много красиво!');$('tmsg').textContent='⭐ Браво! Можеш да опиташ още веднъж или да избереш друга.';refreshTop();syncPush(null)}
   else{chime(false);say(c<=.5?'Още малко. Мини по цялата буква.':'Опитай да пишеш по линиите.');$('tmsg').textContent=c<=.5?'Мини с пръст по цялата буква.':'Опитай да пишеш по сивата буква.'}
  };
 }
@@ -536,9 +575,9 @@ function parent(){
  <div class="box"><h3 style="margin-top:0">Отчет</h3><p class="small">Копирай и го прати на Claude, за да нагласим нови задачи.</p>
   <div class="row" style="justify-content:flex-start"><button class="btn" id="cp">Копирай отчета</button></div><textarea id="rep" class="hidden" readonly></textarea></div>
  </div>`;
- show('page');
+ show('page');syncBox();
  $('vs').textContent=voice?`Глас: ${voice.name} (${voice.lang}).`:'Не е намерен български глас на това устройство. На iPad/iPhone: Настройки → Достъпност → Изговорено съдържание → Гласове → Български. На Android: Настройки → Синтез на говор → Google, език български.';
- $('sv').onclick=()=>{P.name=$('nm').value.trim();P.mascot=$('ms').value.trim()||'Зайо Голчо';save();$('sv').textContent='Запазено ✓'};
+ $('sv').onclick=()=>{P.name=$('nm').value.trim();P.mascot=$('ms').value.trim()||'Зайо Голчо';save();syncPush(null);$('sv').textContent='Запазено ✓'};
  $('vt').onclick=()=>say('Здравей! Аз съм '+P.mascot+'. Хайде да играем!');
  $('cp').onclick=async()=>{const r=report();const t=$('rep');t.value=r;t.classList.remove('hidden');try{await navigator.clipboard.writeText(r);$('cp').textContent='Копирано ✓'}catch(e){t.select();$('cp').textContent='Маркирай и копирай текста'}};
 }
@@ -551,16 +590,288 @@ function report(){
   ...Object.entries(by).map(([k,[o,n]])=>`- ${SKN[k]||k}: ${o}/${n}, ниво ${P.sk[k]?P.sk[k].lv:'-'}`),
   'Слаби букви: '+(weak.join(', ')||'няма'),
   'Написани букви/цифри: '+(Object.entries(P.trace).map(([c,n])=>c+'×'+n).join(' ')||'няма'),
+  'Уроци: '+LESSONS.map(l=>l.t+' '+(P.lessons[l.id]||0)+'⭐').join(', '),
   'Карти в албума: '+P.cards.length+'/'+DINOS.length].join('\n');
+}
+
+/* ================= НОВО: по-сложни задачи ================= */
+const W4=['ЗВЕЗ-ДА⭐','СЛЪН-ЦЕ☀️','КРО-КО-ДИЛ🐊','ХЕ-ЛИ-КОП-ТЕР🚁','ПЕ-ПЕ-РУ-ДА🦋','ЧА-ДЪР☂️','СНЕЖ-КО⛄','КРА-ВА🐄','ГРОЗ-ДЕ🍇','ЖИ-РАФ🦒','ТРАК-ТОР🚜','ВУЛ-КАН🌋','ОК-ТО-ПОД🐙','ФЛА-МИН-ГО🦩'].map(split);
+const SYLW=[...W1,...W2,...W3,...W4];
+const ALLW=(()=>{const m=new Map();[...WORDS,...SYLW].forEach(w=>{if(!m.has(w.w))m.set(w.w,w)});return[...m.values()]})();
+const ENDOK='АОУЕИЪЯМНЛРЙКПТСХФШЧЦ';
+const RHY=[['СЛОН🐘','БАЛОН🎈','КОН🐴','ТЕЛЕФОН📱'],['ПТИЦА🐦','ЛИСИЦА🦊','ПИЦА🍕','ЛЪЖИЦА🥄'],['КОЗА🐐','РОЗА🌹'],['ГЪБА🍄','ТРЪБА🎺'],['ВЛАК🚂','РАК🦀'],['КОТКА🐱','ЛОДКА🛶'],['ЧАША☕','КАША🥣'],['ШАПКА🧢','ЛАПКА🐾']].map(g=>g.map(split));
+const STORIES=[
+ ['⚽🐰','ЗАЙО ИМА ТОПКА. ТОПКАТА Е ЧЕРВЕНА. ЗАЙО РИТА ТОПКАТА В ГОЛА.','Каква е топката?',['червена','синя','зелена']],
+ ['🦕🍎','ДИНО Е МАЛЪК ДИНОЗАВЪР. ТОЙ ОБИЧА ЯБЪЛКИ. ДИНО ИЗЯДЕ ТРИ ЯБЪЛКИ.','Колко ябълки изяде Дино?',['3','1','5']],
+ ['⛄🥕','ВАЛИ СНЯГ. МОМЧЕТО ПРАВИ СНЕЖКО. СНЕЖКО ИМА НОС ОТ МОРКОВ.','От какво е носът на снежкото?',['от морков','от ябълка','от камък']],
+ ['🐱🐶','КОТКАТА СПИ НА ДИВАНА. КУЧЕТО ЛАЕ. КОТКАТА СЕ СЪБУЖДА.','Кой лае?',['кучето','котката','рибката']],
+ ['🚀🌙','РАКЕТАТА ЛЕТИ КЪМ ЛУНАТА. В НЕЯ ИМА ДВАМА КОСМОНАВТИ.','Накъде лети ракетата?',['към Луната','към морето','към гората']],
+ ['🧤⚽','ВРАТАРЯТ ИМА ЗЕЛЕНИ РЪКАВИЦИ. ТОЙ СКАЧА И ХВАЩА ТОПКАТА.','Какъв цвят са ръкавиците?',['зелени','жълти','черни']],
+ ['🎂🍓','МАМА ПРАВИ ТОРТА. ТОРТАТА Е С ЯГОДИ. ВСИЧКИ ЯДАТ ОТ НЕЯ.','С какво е тортата?',['с ягоди','с банани','с лимони']],
+ ['🐟🐙','РИБКАТА ПЛУВА В МОРЕТО. ТЯ ВИЖДА ОКТОПОД. ОКТОПОДЪТ МАХА С ОСЕМ ПИПАЛА.','Кого вижда рибката?',['октопод','слон','жираф']],
+ ['🐰🌳','ЗАЙЧЕТО СКАЧА В ГОРАТА. ТО ТЪРСИ МОРКОВ. МОРКОВЪТ Е ПОД ДЪРВОТО.','Къде е морковът?',['под дървото','в морето','на Луната']],
+ ['🐦🥚','ПТИЧКАТА ИМА ГНЕЗДО. В ГНЕЗДОТО ИМА ДВЕ ЯЙЦА.','Колко яйца има в гнездото?',['2','4','1']],
+ ['🦖🌋','Т-РЕКС ВИЖДА ВУЛКАН. ОТ ВУЛКАНА ИЗЛИЗА ДИМ. Т-РЕКС БЯГА БЪРЗО.','Какво прави Т-рекс?',['бяга','спи','плува']],
+ ['🐧❄️','ПИНГВИНЪТ ЖИВЕЕ НА ЛЕДА. ТОЙ НЕ МОЖЕ ДА ЛЕТИ, НО ПЛУВА МНОГО БЪРЗО.','Какво може пингвинът?',['да плува бързо','да лети','да кара колело']]];
+const ORD=['първи','втори','трети','четвърти','пети'];
+const RUN=['🐰','🦕','🐢','🐶','🐱','🦊','🐸','🐧','🦁','🐼'];
+const tf=(n,e='⚽')=>`<div class="tf">${Array.from({length:10},(_,i)=>`<span>${i<n?e:''}</span>`).join('')}</div>`;
+const tfs=(n,e)=>`<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${tf(Math.min(10,n),e)}${n>10?tf(n-10,e):''}</div>`;
+const poolOf=def=>(S&&S.pool)?S.pool.split(''):def;
+const MAXLV={'read.word':4};
+Object.assign(SKN,{'let.lower':'Малки букви','let.last':'Последен звук','read.claps':'Броя срички','read.miss':'Липсваща буква','read.rhyme':'Рими','read.story':'Чета истории','mat.teen':'Числа до 20','mat.bond10':'Приятелите на 10','mat.missing':'Скритото число','mat.ordinal':'Първи, втори, трети','write':'Пиша с пръст'});
+
+Object.assign(G,{
+ 'let.lower'(){const pool=poolOf(ABC.filter(x=>x!=='Ь')),l=weakLetter(pool),rev=lv('let.lower')>=2&&Math.random()<.5,n=lv('let.lower')>=2?4:3;
+  const others=shuf(ABC.filter(x=>x!==l&&x!=='Ь')).slice(0,n-1),cs=shuf([l,...others]);
+  return{sk:'let.lower',lt:l,q:rev?'Намери голямата буква':'Намери малката буква',say:(rev?'Намери голямата буква ':'Намери малката буква ')+SOUND[l],stage:`<span class="big">${rev?l.toLowerCase():l}</span>`,opts:cs.map(x=>({h:rev?x:x.toLowerCase(),ok:x===l})),cols:n,after:'голямо и малко '+SOUND[l]}},
+ 'let.last'(){const list=ALLW.filter(w=>ENDOK.includes(w.w.slice(-1))&&w.w.length>=3),t=pick(list),last=t.w.slice(-1);
+  const others=shuf([...ENDOK].filter(x=>x!==last&&x!=='Й'&&x!=='Ъ')).slice(0,lv('let.last')>=2?3:2);
+  return{sk:'let.last',lt:last,q:'С кой звук завършва думата?',say:`С кой звук завършва думата ${t.w}?`,stage:`<span class="pic">${t.e}</span>`+(lv('let.last')>=3?`<div class="word" style="width:100%">${t.w.slice(0,-1)}_</div>`:''),opts:shuf([last,...others]).map(x=>({h:x,ok:x===last})),cols:others.length+1,hint:t.w,after:t.w}},
+ 'read.claps'(){const L=lv('read.claps'),list=L===1?[...W1,...W2]:SYLW,t=pick(list),n=t.syl.length;
+  return{sk:'read.claps',q:'Колко срички има думата? Плесни!',say:`Колко срички има думата ${t.w}? Плесни с ръце!`,stage:`<span class="pic">${t.e}</span>${L>=2?`<div class="word" style="width:100%">${t.w}</div>`:''}`,opts:[1,2,3,4].map(x=>({h:x+'<small>'+'👏'.repeat(x)+'</small>',ok:x===n})),cols:4,hint:t.syl.join(' - '),after:t.syl.join(' - ')}},
+ 'read.miss'(){const L=lv('read.miss'),list=L===1?W2:L===2?W3:W4,t=pick(list),i=rnd(t.w.length),c=t.w[i],isV='АОУЕИЪЯЮ'.includes(c);
+  const src=[...(isV?'АОУЕИЪЯ':'БВГДЖЗКЛМНПРСТФХЦЧШ')].filter(x=>x!==c&&!t.w.includes(x));const o=[c,...shuf(src).slice(0,2)];
+  return{sk:'read.miss',lt:c,q:'Коя буква липсва?',say:`Коя буква липсва в думата ${t.w}?`,stage:`<span class="pic">${t.e}</span><div class="word" style="width:100%">${t.w.slice(0,i)}<span style="color:var(--red)">_</span>${t.w.slice(i+1)}</div>`,opts:shuf(o).map(x=>({h:x,ok:x===c})),after:t.w}},
+ 'read.rhyme'(){const gi=rnd(RHY.length),g=shuf(RHY[gi]),a=g[0],b=g[1];const others=shuf(RHY.filter((_,j)=>j!==gi)).slice(0,2).map(x=>pick(x));const o=shuf([b,...others]);
+  return{sk:'read.rhyme',q:`Коя дума се римува с <b>${a.w}</b>?`,say:`Коя дума се римува с ${a.w}? ${o.map(x=>x.w).join(', ')}?`,stage:`<span class="pic">${a.e}</span>`,opts:o.map(x=>({...emoOpt(x.e,x===b,lv('read.rhyme')>=2?'':x.w),ok:x===b})),after:`${a.w}, ${b.w}`}},
+ 'read.story'(){const s=pick(STORIES),o=shuf(s[3].map((x,j)=>({h:x,ok:j===0})));
+  return{sk:'read.story',q:esc(s[2]),say:'Прочети историята и отговори. '+s[2],pre:`<div class="fact"><span class="pic" style="font-size:56px">${s[0]}</span><span class="story">${s[1]}</span></div>`,stage:'',opts:o,txt:1,cols:3,hint:s[1]}},
+ 'mat.teen'(){const L=lv('mat.teen'),n=11+rnd(10);
+  if(L===1)return{sk:'mat.teen',q:'Колко топки има?',say:'Колко топки има? Една пълна десетица и още няколко.',stage:tfs(n),opts:numOpts(n,10,20),after:NUMW[10]+' и '+NUMW[n-10]+' прави '+n};
+  return{sk:'mat.teen',q:`10 + ${n-10} = ?`,say:`Десет плюс ${NUMW[n-10]} прави колко?`,stage:`<span class="big">10 + ${n-10}</span>`,opts:numOpts(n,10,20),after:String(n)}},
+ 'mat.bond10'(){const L=lv('mat.bond10'),n=1+rnd(9),r=10-n;
+  return{sk:'mat.bond10',q:L===1?'Колко още до 10?':`${n} + ? = 10`,say:L===1?`Тук има ${n===1?'едно зайче':NUMW[n]+' зайчета'}. Колко още трябват до десет?`:`${NUMW[n]} плюс колко прави десет?`,stage:L===1?tf(n,'🐰'):`<span class="big">${n} + ? = 10</span>`,opts:numOpts(r,0,10),after:`${NUMW[n]} и ${NUMW[r]} правят десет`}},
+ 'mat.missing'(){const L=lv('mat.missing'),max=L===1?5:10,c=2+rnd(max-1),a=1+rnd(c-1),b=c-a,e=pick(THINGS).e;
+  if(L===3&&Math.random()<.5){return{sk:'mat.missing',q:`${c} − ? = ${a}`,say:`${NUMW[c]} минус колко прави ${NUMW[a]}?`,stage:`<span class="big">${c} − ? = ${a}</span>`,opts:numOpts(b,0,10),after:`${NUMW[c]} минус ${NUMW[b]} прави ${NUMW[a]}`}}
+  return{sk:'mat.missing',q:`${a} + ? = ${c}`,say:`${NUMW[a]} плюс колко прави ${NUMW[c]}?`,stage:L===1?`${grp(e,a)}<span class="op">+ ?</span><span class="op">=</span><span class="big" style="font-size:64px">${c}</span>`:`<span class="big">${a} + ? = ${c}</span>`,opts:numOpts(b,0,10),after:`${NUMW[a]} плюс ${NUMW[b]} прави ${NUMW[c]}`}},
+ 'mat.ordinal'(){const row=shuf(RUN).slice(0,5),k=rnd(lv('mat.ordinal')>=2?5:3),t=row[k];const o=shuf([t,...shuf(row.filter(x=>x!==t)).slice(0,2)]);
+  return{sk:'mat.ordinal',q:`Кой е <b>${ORD[k]}</b> в надбягването?`,say:`Кой е ${ORD[k]} в надбягването? Първият е най-близо до финала.`,stage:`<div class="grp" style="max-width:none;align-items:center"><span class="emo">🏁</span>${row.map(x=>`<span class="emo" style="transform:scaleX(-1)">${x}</span>`).join('')}</div>`,opts:o.map(x=>({h:x,ok:x===t})),after:ORD[k]}}
+});
+
+/* ================= УРОЦИ: пътеката ================= */
+const pairs=s=>`<div class="pairs">${[...s].map(l=>`<span>${l}<i>${l.toLowerCase()}</i></span>`).join('')}</div>`;
+const LESSONS=[
+ {id:'abc1',t:'Малките букви А–М',e:'🔡',c:'#ffd86b',gen:['let.lower'],pool:'АБВГДЕЖЗИЙКЛМ',sl:[
+  ['<span class="big">А а</span>','Всяка буква има голяма и малка форма. Ето голямо А и малко а.'],
+  ['<span class="word">Зайо</span>','С голяма буква започват имената и изреченията. Другите букви пишем малки.'],
+  [pairs('АБВГДЕЖЗИЙКЛМ'),'Виж двойките. Някои си приличат, а други са съвсем различни – като Б и б.']]},
+ {id:'abc2',t:'Малките букви Н–Я',e:'🔤',c:'#ffc08a',gen:['let.lower'],pool:'НОПРСТУФХЦЧШЩЪЮЯ',sl:[
+  [pairs('НОПРСТУФХЦЧШЩЪЮЯ'),'Ето и другата половина от азбуката. Повечето малки букви приличат на големите, само са по-ниски.'],
+  ['<span class="big">Р р</span>','Внимавай с малкото р – то има опашка надолу.']]},
+ {id:'claps',t:'Пляскаме срички',e:'👏',c:'#8fd3ff',gen:['read.claps'],sl:[
+  ['<span class="pic">🐟</span><div class="word">РИ - БА</div>','Думите се делят на части. Те се казват срички. За всяка сричка плясваме веднъж: ри – ба. Две плясвания!'],
+  ['<span class="pic">🦕</span><div class="word">ДИ-НО-ЗА-ВЪР</div>','Динозавър има четири срички: ди – но – за – въръ. Плесни с мен!'],
+  ['<span class="pic">🏠</span><div class="word">ДОМ</div>','А дом има само една сричка. Едно плясване!']]},
+ {id:'last',t:'Последният звук',e:'🔚',c:'#9ee6a8',gen:['let.last'],sl:[
+  ['<span class="pic">🏠</span><div class="word">ДО<span style="color:var(--red)">М</span></div>','Досега търсихме първия звук. Сега ще слушаме края на думата. Дом завършва на мъ.'],
+  ['<span class="pic">🐟</span><div class="word">РИБ<span style="color:var(--red)">А</span></div>','Риба завършва на а. Кажи думата бавно и чуй последния звук.']]},
+ {id:'rhyme',t:'Рими',e:'🎵',c:'#ffb3c7',gen:['read.rhyme'],sl:[
+  ['<span class="pic">🐘🎈</span><div class="word">СЛОН – БАЛОН</div>','Думи, които звучат еднакво накрая, се римуват. Слон – балон!'],
+  ['<span class="pic">🐦🍕</span><div class="word">ПТИЦА – ПИЦА</div>','Птица и пица също се римуват. С рими се пишат стихчета и песнички.']]},
+ {id:'miss',t:'Липсващата буква',e:'🔎',c:'#c9b8ff',gen:['read.miss'],sl:[
+  ['<span class="pic">🐱</span><div class="word">КО<span style="color:var(--red)">_</span>КА</div>','Една буква избяга от думата! Кажи думата бавно: ко-т-ка. Липсва тъ.'],
+  ['<span class="pic">🐟</span><div class="word">РИ<span style="color:var(--red)">_</span>А</div>','Тук липсва бъ. Помогни на буквите да се върнат по местата си.']]},
+ {id:'story',t:'Чета кратки истории',e:'📖',c:'#7fe0d0',gen:['read.story'],sl:[
+  ['<span class="pic">📖</span>','Вече можеш да четеш изречения. Сега ще прочетеш малка история и ще отговориш на въпрос.'],
+  ['<span class="pic">🔊</span>','Ако се затрудниш, натисни Помощ и аз ще ти прочета историята. Но първо опитай сам!']]},
+ {id:'teen',t:'Числата до 20',e:'🔢',c:'#ffe17a',gen:['mat.teen'],sl:[
+  [tfs(10),'Това е десетица – десет топки. Две реда по пет.'],
+  [tfs(13),'Една десетица и още три прави тринадесет. Тринадесет е десет и три!'],
+  ['<span class="big">11 12 13 14 15<br>16 17 18 19 20</span>','След десет идват единадесет, дванадесет... чак до двадесет.']]},
+ {id:'bond',t:'Приятелите на 10',e:'🤝',c:'#a8e6a1',gen:['mat.bond10'],sl:[
+  [tf(7,'🐰'),'Тук има седем зайчета. Колко места са празни? Три! Седем и три правят десет.'],
+  ['<span class="big">5+5 6+4<br>7+3 8+2 9+1</span>','Това са приятелите на десет. Когато ги знаеш, смяташ много бързо!']]},
+ {id:'missing',t:'Скритото число',e:'❓',c:'#bcd8ff',gen:['mat.missing'],sl:[
+  ['<span class="big">3 + ? = 5</span>','Едно число се е скрило! Тръгни от три и брой нагоре до пет: четири, пет. Преброи две крачки – скритото число е две.']]},
+ {id:'ordinal',t:'Първи, втори, трети',e:'🏁',c:'#ffd0a0',gen:['mat.ordinal'],sl:[
+  ['<div class="grp" style="max-width:none"><span class="emo">🏁</span><span class="emo" style="transform:scaleX(-1)">🐰</span><span class="emo" style="transform:scaleX(-1)">🦕</span><span class="emo" style="transform:scaleX(-1)">🐢</span></div>','В надбягването някой е първи, друг е втори, трети… Първият е най-близо до финала. Тук първо е зайчето, второ – динозавърът, трета – костенурката.']]},
+ {id:'final',t:'Голямото първенство',e:'🏆',c:'#ff8a7a',gen:['let.lower','let.last','read.claps','read.rhyme','read.miss','read.story','mat.teen','mat.bond10','mat.missing','mat.ordinal'],sl:[
+  ['<span class="pic">🏆</span>','Финалът! Задачи от всички уроци. Покажи какво научи!']]}];
+P.lessons=P.lessons||{};
+
+function pathView(){
+ const done=LESSONS.filter(l=>(P.lessons[l.id]||0)>=2).length;
+ const html=LESSONS.map((l,i)=>{const st=P.lessons[l.id]||0,open=i===0||(P.lessons[LESSONS[i-1].id]||0)>=2;const pos=['0%','28%','52%','28%'][i%4];
+  return`<div class="node" style="margin-left:${pos}"><button class="ball ${open?'':'locked'}" data-l="${i}" style="background:${open?l.c:'var(--card)'}" ${open?'':'aria-disabled="true"'}><b>${open?l.e:'🔒'}</b></button><div><div class="nt">${i+1}. ${l.t}</div><div class="stars">${[1,2,3].map(k=>k<=st?'⭐':'☆').join('')}</div></div></div>`}).join('');
+ $('page').innerHTML=`<h2 style="font-size:36px;margin:8px 0 4px">Пътят на шампиона</h2><p class="small" style="margin:0 0 14px">Взимаш урок с поне ⭐⭐ и се отключва следващият. Минати: ${done} от ${LESSONS.length}.</p><div class="path">${html}<div class="node" style="margin-left:28%"><span class="ball" style="background:var(--sun)"><b>🏆</b></span></div></div>`;
+ show('page');
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.classList.contains('locked')){say('Първо мини предишния урок');return}lesson(+b.dataset.l,0)});
+}
+function lesson(i,j){
+ const l=LESSONS[i],s=l.sl[j];
+ $('page').innerHTML=`<div class="qcard"><div class="small" style="margin-bottom:6px">${l.e} Урок ${i+1}: ${l.t} · ${j+1}/${l.sl.length}</div>
+  <div class="stage" style="min-height:180px">${s[0]}</div><div class="qt"><button class="say" id="ls">🔊</button><span style="font-size:22px">${s[1]}</span></div>
+  <div class="row">${j>0?'<button class="btn alt" id="lp">Назад</button>':''}<button class="btn" id="ln">${j<l.sl.length-1?'Напред':'Да играем!'}</button></div></div>`;
+ show('page');say(s[1]);
+ $('ls').onclick=()=>say(s[1]);if(j>0)$('lp').onclick=()=>lesson(i,j-1);
+ $('ln').onclick=()=>j<l.sl.length-1?lesson(i,j+1):lessonPlay(i);
+}
+function lessonPlay(i){const l=LESSONS[i];S={kind:'lesson',li:i,pool:l.pool||'',plan:Array.from({length:6},(_,k)=>l.gen[k%l.gen.length]),i:0,goals:0,res:[]};S.plan=shuf(S.plan);next()}
+function lessonEnd(){
+ const i=S.li,l=LESSONS[i],n=S.goals,st=n>=6?3:n>=4?2:1;P.lessons[l.id]=Math.max(P.lessons[l.id]||0,st);save();
+ const nx=LESSONS[i+1],ok=st>=2;
+ $('page').innerHTML=`<div class="end"><svg class="m" viewBox="0 0 220 250">${bunny(ok?'wow':'happy')}</svg><h2>${ok?'Урокът е минат!':'Почти!'}</h2><p style="font-size:40px;margin:6px 0">${[1,2,3].map(k=>k<=st?'⭐':'☆').join('')}</p><p style="font-size:20px;font-weight:800">⚽ ${n} от 6 гола${ok?'':' – трябват поне 4 за следващия урок.'}</p>
+ <div class="row"><button class="btn ${ok&&nx?'alt':''}" id="again">Пак този урок</button>${ok&&nx?'<button class="btn" id="nxt">Следващ урок</button>':''}<button class="btn alt" id="toPath">Към пътеката</button></div></div>`;
+ syncPush({title:'Моята тетрадка: урок '+l.t,score:n,max:6,kind:'mini'});
+ show('page');say(ok?(nx?'Браво! Отключи следващия урок: '+nx.t:'Браво! Ти си шампион!'):'Почти! Опитай пак – трябват четири гола.');
+ $('again').onclick=()=>lessonPlay(i);$('toPath').onclick=pathView;if(ok&&nx)$('nxt').onclick=()=>lesson(i+1,0);
+}
+const newSkills=()=>[...new Set(LESSONS.filter(l=>(P.lessons[l.id]||0)>=2&&l.id!=='final').flatMap(l=>l.gen))];
+
+/* ================= СТУДИО ================= */
+const CW2=1000,CH2=750;
+const COLS=['#22264a','#ff5a4e','#ff8a00','#ffc93c','#22b35e','#1f6b35','#3d8bff','#74c0ff','#9b5de5','#ff7aa0','#8b5a2b','#ffffff'];
+const STAMPS=['⚽','🦖','🦕','🐰','🥕','⭐','🌸','🏆','🚀','🐟','❤️','☀️'];
+const IDEAS=['Нарисувай динозавър, който играе футбол.','Нарисувай зайче на Луната.','Нарисувай своя отбор.','Нарисувай чудовище, което обича морковите.','Нарисувай къща под морето.','Нарисувай любимата си храна.','Нарисувай ракета с животни вътре.','Нарисувай стадион с много хора.','Нарисувай свой герой с вълшебна сила.','Нарисувай какво правиш днес.'];
+const LS='stroke="#22264a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const PAGES={
+ bunny:['Зайче футболист',`<path d="M10 292h380"/><circle cx="60" cy="60" r="26"/><path d="M60 18v-10M60 112v-10M18 60H8M112 60h-10M30 30l-7-7M90 30l7-7"/><ellipse cx="168" cy="62" rx="16" ry="42" transform="rotate(-12 168 62)"/><ellipse cx="222" cy="62" rx="16" ry="42" transform="rotate(12 222 62)"/><ellipse cx="168" cy="66" rx="6" ry="26" transform="rotate(-12 168 66)"/><ellipse cx="222" cy="66" rx="6" ry="26" transform="rotate(12 222 66)"/><circle cx="195" cy="140" r="48"/><circle cx="178" cy="134" r="6" fill="#22264a"/><circle cx="212" cy="134" r="6" fill="#22264a"/><path d="M189 152q6-6 12 0q-6 7-12 0z"/><path d="M183 163q12 10 24 0"/><ellipse cx="195" cy="234" rx="48" ry="48"/><ellipse cx="195" cy="240" rx="24" ry="28"/><ellipse cx="163" cy="282" rx="22" ry="10"/><ellipse cx="227" cy="282" rx="22" ry="10"/><circle cx="312" cy="260" r="28"/><path d="M312 248l11 8-4 13h-14l-4-13z"/>`],
+ dino:['Динозавър',`<path d="M10 288h380"/><circle cx="60" cy="55" r="26"/><path d="M60 17v-9M60 102v-9M22 55h-9M107 55h-9M33 28l-7-7M87 28l7-7"/><ellipse cx="180" cy="200" rx="90" ry="50"/><path d="M235 160C255 120 260 96 266 80M262 179C284 140 290 108 294 84"/><ellipse cx="285" cy="66" rx="30" ry="19"/><circle cx="295" cy="60" r="4" fill="#22264a"/><path d="M300 72q8 4 13-3"/><path d="M92 190C60 185 32 200 14 228C45 226 75 228 96 218"/><path d="M112 167L122 147L134 157L146 138L158 151L170 133L182 150L194 132L206 152L216 140L226 157"/><path d="M115 235v51h26v-41M150 247v39h26v-36M195 249v37h26v-41M235 240v46h26v-65"/><path d="M350 288c0-20 6-36 0-50M350 252c-12-8-22-6-28 2M352 262c10-10 22-10 28-4"/>`],
+ rocket:['Ракета',`<path d="M200 30C240 70 252 130 246 200H154C148 130 160 70 200 30z"/><circle cx="200" cy="118" r="22"/><path d="M156 168L116 230L156 214M244 168L284 230L244 214"/><path d="M164 200h72v22h-72z"/><path d="M176 222q24 66 48 0M189 222q11 34 22 0"/><path d="M70 60l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/><path d="M330 50a35 35 0 1 0 30 55a28 28 0 1 1-30-55z"/><circle cx="80" cy="232" r="30"/><ellipse cx="80" cy="232" rx="52" ry="12"/><path d="M320 200l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/>`],
+ fish:['Под морето',`<path d="M90 150C130 90 230 90 270 150C230 210 130 210 90 150z"/><path d="M270 150L330 108V192z"/><circle cx="128" cy="140" r="7" fill="#22264a"/><path d="M170 108q22-32 52 0M178 106q-14 44 0 88M218 106q-14 46 0 90"/><circle cx="66" cy="112" r="8"/><circle cx="52" cy="82" r="11"/><circle cx="70" cy="50" r="7"/><path d="M345 290c-20-30 20-50 0-80s20-50 0-70"/><path d="M10 272q60-20 120 0t120 0t140 0"/><path d="M40 290q20-40 40 0z"/><path d="M60 290l-4-30M60 290l4-30"/>`],
+ goal:['Гол!',`<path d="M10 292h380"/><path d="M60 232V86h280v146"/><path d="M60 86l30 30h220l30-30M90 116v116M310 116v116M150 116v116M200 116v116M250 116v116M90 160h220M90 200h220"/><circle cx="200" cy="258" r="30"/><path d="M200 245l12 9-5 14h-14l-5-14z"/><path d="M30 292V200"/><path d="M30 200l36 12-36 12"/><circle cx="350" cy="40" r="22"/>`]};
+const pageSVG=k=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g ${LS}>${PAGES[k][1]}</g></svg>`;
+
+let db=null;
+function idb(){return new Promise(res=>{if(db)return res(db);try{const r=indexedDB.open('mini-studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('art',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function artAll(){const d=await idb();if(!d)return[];return new Promise(res=>{const q=d.transaction('art').objectStore('art').getAll();q.onsuccess=()=>res(q.result.reverse());q.onerror=()=>res([])})}
+async function artPut(o){const d=await idb();if(!d)return false;return new Promise(res=>{const t=d.transaction('art','readwrite');t.objectStore('art').put(o);t.oncomplete=()=>res(true);t.onerror=()=>res(false)})}
+async function artDel(id){const d=await idb();if(!d)return;return new Promise(res=>{const t=d.transaction('art','readwrite');t.objectStore('art').delete(id);t.oncomplete=()=>res()})}
+
+let ST={tool:'brush',col:'#ff5a4e',size:18,stamp:'⚽',page:null,undo:[]};
+function studio(){
+ $('page').innerHTML=`<h2 style="font-size:36px;margin:8px 0 12px">Моето студио</h2>
+ <div class="smodes"><button class="sm" id="free"><b>✏️</b>Рисувам</button><button class="sm" id="color"><b>🖍️</b>Оцветявам</button><button class="sm" id="gal"><b>🖼️</b>Галерия</button><button class="sm" id="idea"><b>💡</b>Идея</button></div>
+ <div id="spick" class="hidden"><p class="small">Избери картинка за оцветяване:</p><div class="pages">${Object.keys(PAGES).map(k=>`<button data-pg="${k}">${pageSVG(k)}<span>${PAGES[k][0]}</span></button>`).join('')}</div></div>`;
+ show('page');
+ $('free').onclick=()=>canvasView(null);$('color').onclick=()=>$('spick').classList.toggle('hidden');$('gal').onclick=gallery;
+ $('idea').onclick=()=>{const t=pick(IDEAS);say(t);$('idea').innerHTML='<b>💡</b>'+t};
+ document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>canvasView(b.dataset.pg));
+}
+function canvasView(pg){
+ ST.page=pg;ST.undo=[];ST.tool=pg?'fill':'brush';
+ $('page').innerHTML=`<div class="sbar"><button class="icon" id="sBack" aria-label="Назад">←</button><span style="font-weight:900;font-size:20px;flex:1">${pg?PAGES[pg][0]:'Свободно рисуване'}</span><button class="icon" id="sUndo" aria-label="Върни">↶</button><button class="icon" id="sClr" aria-label="Изчисти">🗑️</button><button class="btn" id="sSave" style="min-height:56px">💾 Запази</button></div>
+ <div class="board"><canvas id="pc" width="${CW2}" height="${CH2}"></canvas><canvas id="lc" width="${CW2}" height="${CH2}"></canvas></div>
+ <div class="tools">${[['brush','✏️','Четка'],['fill','🪣','Кофа'],['eraser','🧽','Гума'],['stamp','⭐','Печат']].map(t=>`<button class="tl" data-tl="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('')}
+ <span class="sizes">${[8,18,36].map(s=>`<button class="sz" data-sz="${s}"><i style="width:${s/1.5+4}px;height:${s/1.5+4}px"></i></button>`).join('')}</span></div>
+ <div class="swatches" id="sw">${COLS.map(c=>`<button class="swc" data-c="${c}" style="background:${c}" aria-label="цвят"></button>`).join('')}</div>
+ <div class="swatches hidden" id="stp">${STAMPS.map(s=>`<button class="swc st" data-s="${s}">${s}</button>`).join('')}</div><p class="note" id="smsg"></p>`;
+ show('page');
+ const pc=$('pc'),lc=$('lc'),p=pc.getContext('2d'),l=lc.getContext('2d');
+ p.fillStyle='#fff';p.fillRect(0,0,CW2,CH2);
+ if(pg){const img=new Image();img.onload=()=>l.drawImage(img,0,0,CW2,CH2);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pageSVG(pg))}
+ const sel=()=>{document.querySelectorAll('[data-tl]').forEach(b=>b.classList.toggle('on',b.dataset.tl===ST.tool));document.querySelectorAll('[data-sz]').forEach(b=>b.classList.toggle('on',+b.dataset.sz===ST.size));document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===ST.col));document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===ST.stamp));$('stp').classList.toggle('hidden',ST.tool!=='stamp');$('sw').classList.toggle('hidden',ST.tool==='stamp'||ST.tool==='eraser')};
+ sel();
+ document.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ST.tool=b.dataset.tl;sel()});
+ document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{ST.size=+b.dataset.sz;sel()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ST.col=b.dataset.c;if(ST.tool==='eraser')ST.tool='brush';sel()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ST.stamp=b.dataset.s;sel()});
+ const snap=()=>{ST.undo.push(p.getImageData(0,0,CW2,CH2));if(ST.undo.length>12)ST.undo.shift()};
+ const xy=e=>{const r=pc.getBoundingClientRect();return[Math.round((e.clientX-r.left)*CW2/r.width),Math.round((e.clientY-r.top)*CH2/r.height)]};
+ let down=false,last=null;
+ pc.onpointerdown=e=>{e.preventDefault();const q=xy(e);snap();
+  if(ST.tool==='fill'){flood(p,l,q[0],q[1],ST.col);return}
+  if(ST.tool==='stamp'){p.font=`${ST.size*4+40}px serif`;p.textAlign='center';p.textBaseline='middle';p.fillText(ST.stamp,q[0],q[1]);return}
+  down=true;last=q;pc.setPointerCapture(e.pointerId);dot(q)};
+ const ink=()=>ST.tool==='eraser'?'#ffffff':ST.col,w=()=>ST.tool==='eraser'?ST.size*2.2:ST.size;
+ const dot=q=>{p.beginPath();p.arc(q[0],q[1],w()/2,0,7);p.fillStyle=ink();p.fill()};
+ pc.onpointermove=e=>{if(!down)return;const q=xy(e);p.strokeStyle=ink();p.lineWidth=w();p.lineCap=p.lineJoin='round';p.beginPath();p.moveTo(last[0],last[1]);p.lineTo(q[0],q[1]);p.stroke();last=q};
+ pc.onpointerup=pc.onpointercancel=()=>{down=false};
+ $('sUndo').onclick=()=>{const u=ST.undo.pop();if(u)p.putImageData(u,0,0)};
+ let sure=false;$('sClr').onclick=()=>{if(!sure){sure=true;$('smsg').textContent='Натисни 🗑️ още веднъж, за да изчистиш всичко.';setTimeout(()=>{sure=false},3000);return}snap();p.fillStyle='#fff';p.fillRect(0,0,CW2,CH2);$('smsg').textContent='';sure=false};
+ $('sBack').onclick=studio;
+ $('sSave').onclick=async()=>{const c=document.createElement('canvas');c.width=CW2;c.height=CH2;const x=c.getContext('2d');x.drawImage(pc,0,0);x.drawImage(lc,0,0);
+  const ok=await artPut({t:Date.now(),page:pg||'',img:c.toDataURL('image/jpeg',.85)});
+  $('smsg').textContent=ok?'Запазено в галерията! 🖼️':'Не успях да запазя на това устройство.';if(ok){chime(true);say('Браво! Рисунката е в галерията.')}};
+}
+function flood(p,l,x,y,hex){
+ if(x<0||y<0||x>=CW2||y>=CH2)return;
+ const pd=p.getImageData(0,0,CW2,CH2),d=pd.data,ld=l.getImageData(0,0,CW2,CH2).data;
+ const s=(y*CW2+x)*4;if(ld[s+3]>40)return;
+ const sr=d[s],sg=d[s+1],sb=d[s+2],r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+ if(Math.abs(sr-r)+Math.abs(sg-g)+Math.abs(sb-b)<10)return;
+ const seen=new Uint8Array(CW2*CH2),stack=[x,y];
+ while(stack.length){const yy=stack.pop(),xx=stack.pop();if(xx<0||yy<0||xx>=CW2||yy>=CH2)continue;const i=yy*CW2+xx;if(seen[i])continue;seen[i]=1;const k=i*4;
+  if(ld[k+3]>40)continue;if(Math.abs(d[k]-sr)+Math.abs(d[k+1]-sg)+Math.abs(d[k+2]-sb)>90)continue;
+  d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=255;stack.push(xx+1,yy,xx-1,yy,xx,yy+1,xx,yy-1)}
+ p.putImageData(pd,0,0);
+}
+async function gallery(){
+ const all=await artAll();
+ $('page').innerHTML=`<div class="sbar"><button class="icon" id="gBack" aria-label="Назад">←</button><h2 style="font-size:32px;flex:1">Моята галерия</h2></div>
+ ${all.length?`<div class="gal">${all.map(a=>`<button data-a="${a.id}"><img src="${a.img}" alt="Рисунка"><span>${new Date(a.t).toLocaleDateString('bg-BG')}</span></button>`).join('')}</div>`:'<p class="note">Още няма рисунки. Нарисувай нещо и натисни 💾 Запази!</p>'}
+ <div id="big"></div>`;
+ show('page');$('gBack').onclick=studio;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=all.find(x=>x.id===+b.dataset.a);
+  $('big').innerHTML=`<div class="qcard" style="margin-top:14px"><img src="${a.img}" alt="Рисунка" style="width:100%;border-radius:16px"><div class="row"><a class="btn" href="${a.img}" download="risunka-${a.id}.jpg" style="display:inline-flex;align-items:center;text-decoration:none">⬇️ Изтегли</a><button class="btn alt" id="del">Изтрий</button></div><p class="note" id="dmsg"></p></div>`;
+  $('big').scrollIntoView({behavior:'smooth'});let sure=false;
+  $('del').onclick=async()=>{if(!sure){sure=true;$('dmsg').textContent='Натисни „Изтрий“ още веднъж, ако си сигурен.';return}await artDel(a.id);gallery()}});
+}
+
+/* ================= ПАЗЕНЕ И СИНХРОНИЗАЦИЯ ================= */
+const LSY='mini.sync';
+let SY=null;try{SY=JSON.parse(localStorage.getItem(LSY)||'null')}catch(e){}
+let PERSIST=null;
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(x=>{PERSIST=x})}catch(e){}
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const normP=x=>{x=x&&typeof x==='object'?x:{};x.name=x.name||'';x.mascot=x.mascot||'Зайо Голчо';for(const k of ['sk','lt','days','trace','lessons'])x[k]=x[k]&&typeof x[k]==='object'?x[k]:{};for(const k of ['cards','log','factsSeen'])x[k]=Array.isArray(x[k])?x[k]:[];x.total=+x.total||x.log.length;return x};
+P=normP(P);
+function setSync(u,k){SY=u&&k?{u,k}:null;try{SY?localStorage.setItem(LSY,JSON.stringify(SY)):localStorage.removeItem(LSY)}catch(e){}}
+function takeSyncFromHash(){const m=location.hash.match(/^#s=([\w-]+)/);if(!m)return false;try{const o=b64d(m[1]);if(o.u&&o.k)setSync(o.u,o.k)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return true}
+const syncLink=()=>SY?location.origin+location.pathname+'#s='+b64e({u:SY.u,k:SY.k}):'';
+let SST=null;try{SST=JSON.parse(localStorage.getItem('mini.syncstat')||'null')}catch(e){}
+const setSST=(ok,err)=>{SST={ok,err:err||'',at:new Date().toISOString()};try{localStorage.setItem('mini.syncstat',JSON.stringify(SST))}catch(e){}};
+async function syncPull(){
+ if(!SY)return null;
+ try{const r=await fetch(SY.u+(SY.u.includes('?')?'&':'?')+'app=mini&key='+encodeURIComponent(SY.k));const x=await r.json();
+  if(x&&x.error==='key'){setSST(false,'key');return false}
+  if(!x||!x.state)return false;
+  const rem=normP(x.state);
+  if((rem.total||0)>(P.total||0)){const keepName=P.name;P=rem;if(!P.name&&keepName)P.name=keepName;save();return true}
+  return false}catch(e){setSST(false,'net');return null}
+}
+async function syncPush(ev,again){
+ if(!SY)return null;
+ try{const r=await fetch(SY.u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:SY.k,app:'mini',event:ev||null,state:P})});const x=await r.json();
+  if(x&&x.ok){setSST(true);return true}
+  if(x&&x.error==='older'&&!again){await syncPull();return syncPush(ev,true)}
+  setSST(false,(x&&x.error)||'?');return false}catch(e){setSST(false,'net');return false}
+}
+const sstText=()=>{if(!SY)return'Не е свързано с Drive.';if(!SST)return'Свързано. Още няма записване.';const w=new Date(SST.at).toLocaleString('bg-BG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});return SST.ok?`✓ Последно записано в Drive: ${w}`:`⚠ Последният опит не мина (${w}${SST.err==='key'?', грешен код':SST.err==='net'?', няма връзка':''}).`};
+function syncBox(){
+ const box=document.createElement('div');box.className='box';
+ box.innerHTML=`<h3 style="margin-top:0">Пазене на напредъка</h3>
+ <p class="small">Напредъкът стои в браузъра на таблета. Ако браузърът изчисти данните (или тетрадката се отвори от друго приложение, например Viber), той изчезва. Връзката с твоя Google Drive го пази и го връща сама.</p>
+ <p id="sst" style="font-weight:800">${esc(sstText())}</p>
+ <p class="small">Постоянно пазене от браузъра: ${PERSIST===true?'✓ разрешено':PERSIST===false?'не е разрешено (затова връзката с Drive е важна)':'неизвестно'}.</p>
+ <label class="f" for="su">Адрес на Apps Script (същият като за Тетрадката)</label><input class="t" id="su" value="${esc(SY?SY.u:'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+ <label class="f" for="sk2">Код за записване (WRITE_KEY)</label><input class="t" id="sk2" value="${esc(SY?SY.k:'')}" autocomplete="off">
+ <div class="row" style="justify-content:flex-start"><button class="btn" id="sSaveSync">Свържи и провери</button><button class="btn alt" id="sPull">Върни от Drive</button></div>
+ <div id="slink" class="${SY?'':'hidden'}"><label class="f">Линк за таблета</label><p class="small">Отвори този линк в Chrome на таблета веднъж (или когато нещо изчезне) – той свързва тетрадката и връща прогреса. Пази го само за себе си.</p><textarea id="slt" readonly style="min-height:70px">${esc(syncLink())}</textarea><div class="row" style="justify-content:flex-start"><button class="btn alt" id="sCopy">Копирай линка</button></div></div>
+ <h3>Резервно копие без интернет</h3><p class="small">Копирай текста и го запази (например в бележка). Може да се зареди обратно оттук.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn alt" id="bCopy">Копирай резервно копие</button><button class="btn alt" id="bLoad">Зареди копие</button></div><textarea id="bTxt" class="hidden" placeholder="Постави копието тук и натисни „Зареди копие“ отново"></textarea><p class="small" id="bMsg"></p>`;
+ document.querySelector('.par').appendChild(box);
+ const st=t=>$('sst').textContent=t;
+ $('sSaveSync').onclick=async()=>{const u=$('su').value.trim(),k=$('sk2').value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)||!k){st('Провери адреса и кода.');return}setSync(u,k);st('Проверявам…');const got=await syncPull();const ok=await syncPush({title:'Моята тетрадка: свързване',score:'',max:'',kind:'mini'});st(ok?(got?'✓ Свързано. Прогресът е върнат от Drive.':'✓ Свързано и записано в Drive.'):sstText());$('slt').value=syncLink();$('slink').classList.remove('hidden')};
+ $('sPull').onclick=async()=>{st('Зареждам…');const got=await syncPull();st(got?'✓ Прогресът е върнат от Drive.':got===false?'В Drive няма по-нов прогрес от този на таблета.':'Не успях да се свържа.');refreshTop()};
+ $('sCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('slt').value);$('sCopy').textContent='Копирано ✓'}catch(e){$('slt').select()}};
+ $('bCopy').onclick=async()=>{const t=b64e(P);const ta=$('bTxt');ta.value=t;ta.classList.remove('hidden');try{await navigator.clipboard.writeText(t);$('bMsg').textContent='Копирано ✓'}catch(e){ta.select();$('bMsg').textContent='Маркирай и копирай текста.'}};
+ $('bLoad').onclick=()=>{const ta=$('bTxt');if(ta.classList.contains('hidden')||!ta.value.trim()){ta.value='';ta.classList.remove('hidden');ta.focus();$('bMsg').textContent='Постави копието и натисни „Зареди копие“ пак.';return}
+  try{const x=normP(b64d(ta.value.trim()));if(!x.log.length&&!Object.keys(x.days).length)throw 0;P=x;save();refreshTop();$('bMsg').textContent='✓ Копието е заредено.';syncPush(null)}catch(e){$('bMsg').textContent='Това не е копие от тетрадката.'}};
 }
 
 /* ---------- връзки ---------- */
 $('homeBtn').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}home()};
 $('parentBtn').onclick=parentGate;
 $('matchBtn').onclick=startMatch;
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const a=b.dataset.go;if(a==='album')album();else if(a==='write')writeMenu();else startArea(a)});
-SKN.write='Пиша с пръст';
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const a=b.dataset.go;if(a==='album')album();else if(a==='write')writeMenu();else if(a==='path')pathView();else if(a==='studio')studio();else startArea(a)});
+takeSyncFromHash();
+window.addEventListener('hashchange',()=>{if(takeSyncFromHash())syncPull().then(()=>home())});
 home();
+if(SY)syncPull().then(ch=>{if(ch&&!$('home').classList.contains('hidden'))home();else refreshTop()});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
