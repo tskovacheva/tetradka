@@ -785,6 +785,35 @@
      "lesson": "lessons/mat-racionalni-os.json",
      "n": 8,
      "to": 13
+    },
+    {
+     "id": "mat-stepeni-pravila",
+     "title": "Степени отвътре: правила, знак, опростяване и уравнения (уроци 53–55)",
+     "skills": [
+      "mat.stpr"
+     ],
+     "lesson": "lessons/mat-stepeni-pravila.json",
+     "n": 53,
+     "to": 55
+    },
+    {
+     "id": "mat-drobi-procenti",
+     "title": "Дроби и проценти стъпка по стъпка (начален преговор 1–4 + проценти)",
+     "skills": [
+      "mat.drpr"
+     ],
+     "lesson": "lessons/mat-drobi-procenti.json",
+     "n": 1,
+     "to": 4
+    },
+    {
+     "id": "mat-uravnenia",
+     "title": "Уравнения: неизвестно събираемо и множител, скоби, дроби, степени",
+     "skills": [
+      "mat.urav"
+     ],
+     "lesson": "lessons/mat-uravnenia.json",
+     "n": 24
     }
    ],
    "toc": {
