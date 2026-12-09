@@ -234,7 +234,7 @@ const lessonBtns=(sess,label)=>lessonsFor(sess).map(({t})=>`<a class="btn" href=
 /* ---------- big review & test prep ---------- */
 function lastAttempts(){const m={};for(const r of Object.values(S.results))for(const [iid,x] of Object.entries(r.items||{})){let src=r.sid,orig=iid;if(String(r.sid).startsWith('R-')){const k=iid.indexOf('__');if(k<0)continue;src=iid.slice(0,k);orig=iid.slice(k+2)}const key=src+'__'+orig,d=String(r.finishedAt||'');if(!m[key]||m[key].d<d)m[key]={ok:x.pts>=x.max,d}}return m}
 function itemPool(skills,onlySeen){const out=[];const add=(sess)=>{for(const sec of sess.sections||[])for(const it of sec.items||[]){if(skills&&!skills.some(p=>(it.skill||'').startsWith(p)))continue;out.push({src:sess.id,it,sec})}};
- for(const s of S.sessions)if(!onlySeen||S.results[s.id]?.done)add(s);
+ for(const s of S.sessions)if(S.results[s.id]?.done||(!onlySeen&&!/^o\d/.test(s.id)))add(s);
  for(const [id,L] of Object.entries(S.lessons))if(!onlySeen||S.results['L-'+id]?.done)add(lessonAsSession(L));return out}
 function reviewSession(id){const rv=(S.prog.reviews||{})[id]||S.results[id];if(!rv||!rv.refs)return null;const items=rv.refs.map(([src,iid])=>{let f=null;if(String(src).startsWith('L-')){const L=S.lessons[src.slice(2)];if(L){const s=lessonAsSession(L);for(const sec of s.sections)for(const it of sec.items)if(it.id===iid)f={it,sec}}}else{const s=S.sessions.find(x=>x.id===src);if(s)for(const sec of s.sections)for(const it of sec.items)if(it.id===iid)f={it,sec}}return f&&{...f.it,id:src+'__'+iid,_text:f.sec.text}}).filter(Boolean);
  return{id,title:rv.title,kind:rv.kind,refs:rv.refs,sections:[{subject:'Преговор',title:rv.title,text:'',mixed:true,items}]}}
