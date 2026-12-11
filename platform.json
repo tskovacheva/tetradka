@@ -14,7 +14,8 @@
    "mat-racionalni",
    "mat-koord",
    "mat-stepeni",
-   "mat-paralelepiped"
+   "mat-paralelepiped",
+   "mat-stepen-na-stepen"
   ],
   "backfill": [
    {
@@ -814,12 +815,21 @@
      ],
      "lesson": "lessons/mat-uravnenia.json",
      "n": 24
+    },
+    {
+     "id": "mat-stepen-na-stepen",
+     "title": "Степен на степен и опростяване на дроби със степени (урок 55)",
+     "skills": [
+      "mat.stst"
+     ],
+     "lesson": "lessons/mat-stepen-na-stepen.json",
+     "n": 55
     }
    ],
    "toc": {
     "id": "mat1",
     "title": "Математика – 1 част (Просвета)",
-    "at": 48,
+    "at": 55,
     "parts": [
      {
       "title": "Начален преговор",
