@@ -824,6 +824,35 @@
      ],
      "lesson": "lessons/mat-stepen-na-stepen.json",
      "n": 55
+    },
+    {
+     "id": "mat-sabirane-izvazhdane",
+     "title": "Преговор: събиране и изваждане на рационални числа (уроци 15–20)",
+     "skills": [
+      "mat.sbiz"
+     ],
+     "lesson": "lessons/mat-sabirane-izvazhdane.json",
+     "n": 15,
+     "to": 20
+    },
+    {
+     "id": "mat-umnozhenie-delenie",
+     "title": "Преговор: умножение и деление на рационални числа (уроци 26–32)",
+     "skills": [
+      "mat.umdl"
+     ],
+     "lesson": "lessons/mat-umnozhenie-delenie.json",
+     "n": 26,
+     "to": 32
+    },
+    {
+     "id": "mat-stepen-cel-pokazatel",
+     "title": "Степен с нулев показател и степен с цял показател (урок 59)",
+     "skills": [
+      "mat.nulcel"
+     ],
+     "lesson": "lessons/mat-stepen-cel-pokazatel.json",
+     "n": 59
     }
    ],
    "toc": {
