@@ -169,6 +169,26 @@
      "book": "lit",
      "n": 3,
      "to": 14
+    },
+    {
+     "id": "bel-chasti-izrechenie",
+     "title": "Части на изречението",
+     "skills": [
+      "bel.chizr"
+     ],
+     "lesson": "lessons/bel-chasti-izrechenie.json",
+     "n": 17
+    },
+    {
+     "id": "lit-kosachi",
+     "title": "„Косачи“, Елин Пелин",
+     "skills": [
+      "lit.kosachi"
+     ],
+     "lesson": "lessons/lit-kosachi.json",
+     "n": 16,
+     "to": 17,
+     "book": "lit"
     }
    ],
    "toc": [
@@ -1273,6 +1293,15 @@
      ],
      "lesson": "lessons/ist-simeon.json",
      "n": 12
+    },
+    {
+     "id": "ist-zlaten-vek",
+     "title": "„Златният век“ на българската култура",
+     "skills": [
+      "ist.zlaten"
+     ],
+     "lesson": "lessons/ist-zlaten-vek.json",
+     "n": 13
     }
    ],
    "toc": {
