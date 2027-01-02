@@ -1,0 +1,290 @@
+{
+ "id": "eng-thanksgiving",
+ "subject": "eng",
+ "title": "The story of Thanksgiving Day (5d)",
+ "subtitle": "Четене: как се ражда американският празник на благодарността",
+ "minutes": 20,
+ "blocks": [
+  {
+   "type": "hook",
+   "text": "Всяка година в четвъртия четвъртък на ноември милиони американски семейства сядат на маса с пуйка и тиквен пай. Защо точно тогава? Историята започва преди 400 години с един малък кораб и една много тежка зима."
+  },
+  {
+   "type": "goals",
+   "items": [
+    "Да разбирам текст на английски за историята на Thanksgiving",
+    "Да знам нови думи: harvest, feast, ship, passengers, celebrate, thankful",
+    "Да позная неправилните глаголи в Past simple в текста (left, took, taught, ate, came)",
+    "Да разказвам с 3–4 изречения на английски за празник"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "1. The journey (Пътуването)",
+   "text": "In September 1620 a small ship, the Mayflower, left England. There were 102 passengers on it. Today we call them the Pilgrims. They wanted a new life and freedom to practise their religion. The journey across the Atlantic Ocean was long and hard – it took about 66 days. In November they saw land: Cape Cod, in North America. The first winter was terrible. It was very cold, there wasn't enough food and many people were ill. About half of the passengers died.\n\nДуми: ship – кораб; passengers – пътници; journey – пътуване; land – суша; ill – болен; died – умряха (от die)."
+  },
+  {
+   "type": "check",
+   "q": "How long did the journey take?",
+   "options": [
+    "About 6 days",
+    "About 66 days",
+    "About 6 months",
+    "About a year"
+   ],
+   "answer": 1,
+   "explain": "„It took about 66 days“ – малко над два месеца."
+  },
+  {
+   "type": "text",
+   "title": "2. The first harvest (Първата реколта)",
+   "text": "In spring 1621 the Pilgrims met the Wampanoag – the Native American people who lived there. Their leader was Massasoit. A Native American man, Squanto (Tisquantum), spoke English. He taught the Pilgrims how to grow corn and where to catch fish. In autumn 1621 the harvest was good, so the Pilgrims had a big celebration. Massasoit came with about ninety men, and they feasted together for three days. They ate deer and wild birds.\n\nДуми: harvest – реколта; grow corn – отглеждам царевица; celebration – празненство; feast – пир, пирувам."
+  },
+  {
+   "type": "check",
+   "q": "Who taught the Pilgrims how to grow corn?",
+   "options": [
+    "Massasoit",
+    "Abraham Lincoln",
+    "Squanto",
+    "The captain of the ship"
+   ],
+   "answer": 2,
+   "explain": "„Squanto … taught the Pilgrims how to grow corn“. Той е говорел английски и им е бил преводач."
+  },
+  {
+   "type": "buddy",
+   "mood": "think",
+   "text": "Имало ли е пуйка на първия пир през 1621 г.? Историците не са сигурни! Един от заселниците пише за „fowl“ – птици, и за елени. Друг споменава диви пуйки наоколо през есента. Затова в текста пише „wild birds“ – така е по-честно."
+  },
+  {
+   "type": "text",
+   "title": "3. A national holiday (Национален празник)",
+   "text": "For a long time Thanksgiving was not a holiday for the whole country. A writer, Sarah Josepha Hale, wrote letters to presidents for many years. In 1863 President Abraham Lincoln made it a national holiday. In 1941 a law made it the fourth Thursday in November. Today families eat turkey, pumpkin pie and cranberry sauce. They say what they are thankful for. Many people watch a big parade in New York. In Canada, Thanksgiving is on the second Monday in October.\n\nДуми: law – закон; turkey – пуйка; pumpkin pie – тиквен пай; cranberry sauce – сос от червени боровинки; thankful – благодарен."
+  },
+  {
+   "type": "cards",
+   "title": "Неправилни глаголи от текста – докосни",
+   "cards": [
+    {
+     "f": "leave → ?",
+     "b": "left (The Mayflower left England.)"
+    },
+    {
+     "f": "take → ?",
+     "b": "took (It took about 66 days.)"
+    },
+    {
+     "f": "teach → ?",
+     "b": "taught (Squanto taught the Pilgrims…)"
+    },
+    {
+     "f": "eat → ?",
+     "b": "ate (They ate deer and wild birds.)"
+    },
+    {
+     "f": "come → ?",
+     "b": "came (Massasoit came with ninety men.)"
+    },
+    {
+     "f": "write → ?",
+     "b": "wrote (She wrote letters to presidents.)"
+    }
+   ]
+  },
+  {
+   "type": "timeline",
+   "title": "Timeline",
+   "events": [
+    {
+     "y": "1620",
+     "t": "The Mayflower",
+     "d": "Корабът тръгва от Англия през септември със 102 пътници и стига до Cape Cod през ноември."
+    },
+    {
+     "y": "1621",
+     "t": "The harvest feast",
+     "d": "Заселниците и хората на Massasoit пируват три дни след реколтата."
+    },
+    {
+     "y": "1863",
+     "t": "Abraham Lincoln",
+     "d": "Президентът обявява национален Ден на благодарността."
+    },
+    {
+     "y": "1924",
+     "t": "The parade",
+     "d": "Първият голям парад в Ню Йорк в деня на празника."
+    },
+    {
+     "y": "1941",
+     "t": "The law",
+     "d": "Закон определя празника за четвъртия четвъртък на ноември."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Put the events in order.",
+   "items": [
+    "The Mayflower left England.",
+    "The Pilgrims saw Cape Cod.",
+    "Many people died in the cold winter.",
+    "Squanto taught them how to grow corn.",
+    "They had a big harvest feast."
+   ]
+  },
+  {
+   "type": "check",
+   "q": "When do Americans celebrate Thanksgiving today?",
+   "options": [
+    "On the second Monday in October",
+    "On the fourth Thursday in November",
+    "On 25 December",
+    "On the first Friday in November"
+   ],
+   "answer": 1,
+   "explain": "Четвъртият четвъртък на ноември. Вторият понеделник на октомври е Thanksgiving в Канада."
+  },
+  {
+   "type": "links",
+   "title": "Връзки",
+   "items": [
+    {
+     "s": "География",
+     "t": "Cape Cod е полуостров на източния бряг на Северна Америка, в Атлантическия океан. Следващият раздел по география е точно Северна Америка."
+    },
+    {
+     "s": "История",
+     "t": "През 1620 г., когато Mayflower пресича океана, България е под османска власт (от края на XIV в. до 1878 г.)."
+    },
+    {
+     "s": "Математика",
+     "t": "66 дни са 9 седмици и 3 дни: 66 = 7 · 9 + 3."
+    },
+    {
+     "s": "БЕЛ / традиции",
+     "t": "И у нас има празници, свързани с реколтата – например гроздоберът. Сравни: какво общо имат с Thanksgiving?"
+    }
+   ]
+  },
+  {
+   "type": "read",
+   "title": "Прочети още",
+   "items": [
+    {
+     "title": "Thanksgiving (United States)",
+     "source": "Wikipedia (на английски)",
+     "url": "https://en.wikipedia.org/wiki/Thanksgiving_(United_States)",
+     "why": "Историята на празника: пирът от 1621 г., Линкълн (1863) и законът от 1941 г."
+    },
+    {
+     "title": "Mayflower",
+     "source": "Wikipedia (на английски)",
+     "url": "https://en.wikipedia.org/wiki/Mayflower",
+     "why": "Корабът, 102-мата пътници и пътуването през 1620 г."
+    }
+   ],
+   "search": [
+    "Thanksgiving for kids history",
+    "Wampanoag people",
+    "Mayflower voyage 1620"
+   ],
+   "check": "Сравни поне два източника. Внимавай: за пуйката на първия пир и за точната дата историците не са единодушни."
+  },
+  {
+   "type": "summary",
+   "points": [
+    "1620: Mayflower тръгва от Англия със 102 пътници (Pilgrims); пътуването трае около 66 дни.",
+    "Първата зима е много тежка – умира около половината от пътниците.",
+    "Squanto ги учи да отглеждат царевица; есента на 1621 г. пируват три дни с Massasoit и хората му.",
+    "1863: Линкълн прави празника национален; от 1941 г. е четвъртият четвъртък на ноември.",
+    "Нови думи: harvest, feast, passengers, thankful; неправилни глаголи: left, took, taught, ate, came, wrote."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "q1",
+   "type": "mc",
+   "q": "When did the Mayflower leave England?",
+   "options": [
+    "1492",
+    "1620",
+    "1776",
+    "1863"
+   ],
+   "answer": 1,
+   "explain": "In September 1620.",
+   "skill": "eng.thanks.fakti",
+   "level": 1
+  },
+  {
+   "id": "q2",
+   "type": "short",
+   "q": "Напиши на английски: реколта",
+   "accept": [
+    "harvest",
+    "a harvest",
+    "the harvest"
+   ],
+   "explain": "harvest – реколта.",
+   "skill": "eng.thanks.dumi",
+   "level": 1
+  },
+  {
+   "id": "q3",
+   "type": "mc",
+   "q": "Why was the first winter terrible?",
+   "options": [
+    "It was hot and dry.",
+    "It was cold, there wasn't enough food and people were ill.",
+    "The Wampanoag attacked them.",
+    "The ship sank."
+   ],
+   "answer": 1,
+   "explain": "The text says: very cold, not enough food, many people ill.",
+   "skill": "eng.thanks.fakti",
+   "level": 2
+  },
+  {
+   "id": "q4",
+   "type": "mc",
+   "q": "Squanto ___ the Pilgrims how to grow corn.",
+   "options": [
+    "teached",
+    "taught",
+    "teaches",
+    "was teach"
+   ],
+   "answer": 1,
+   "explain": "teach → taught (неправилен глагол).",
+   "skill": "eng.thanks.minalo",
+   "level": 3
+  },
+  {
+   "id": "q5",
+   "type": "mc",
+   "q": "In 2027 November starts on a Monday. On which date is Thanksgiving in the USA?",
+   "options": [
+    "4 November",
+    "11 November",
+    "25 November",
+    "28 November"
+   ],
+   "answer": 2,
+   "explain": "Четвъртъците са 4, 11, 18 и 25 ноември – четвъртият е на 25.",
+   "skill": "eng.thanks.data",
+   "level": 3
+  },
+  {
+   "id": "q6",
+   "type": "open",
+   "q": "Write 3–4 sentences in English: What are you thankful for? Use 'I am thankful for…' and one sentence in Past simple about a celebration.",
+   "model": "I am thankful for my family and my friends. I am also thankful for my dog. Last year we had a big party for my grandmother's birthday. We ate a cake and played games.",
+   "rubric": "2 т.: 3–4 смислени изречения с 'thankful for' и поне едно вярно изречение в Past simple. 1 т.: кратко или с повече грешки, но разбираемо. 0 т.: няма или не е на английски.",
+   "skill": "eng.thanks.pisane",
+   "level": 4
+  }
+ ]
+}

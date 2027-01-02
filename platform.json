@@ -893,6 +893,15 @@
      "lesson": "lessons/mat-pitagor.json",
      "n": 65,
      "to": 66
+    },
+    {
+     "id": "mat-chislovi-ravenstva",
+     "title": "Числови равенства. Свойства (урок 69)",
+     "skills": [
+      "mat.chravn"
+     ],
+     "lesson": "lessons/mat-chislovi-ravenstva.json",
+     "n": 69
     }
    ],
    "toc": {
@@ -1642,6 +1651,15 @@
      ],
      "lesson": "lessons/chp-el-energia.json",
      "n": 19
+    },
+    {
+     "id": "chp-magniti",
+     "title": "Постоянни магнити (урок 21)",
+     "skills": [
+      "chp.magnit"
+     ],
+     "lesson": "lessons/chp-magniti.json",
+     "n": 21
     }
    ],
    "toc": {
@@ -2383,6 +2401,15 @@
      ],
      "lesson": "lessons/eng-pastcont.json",
      "n": 22
+    },
+    {
+     "id": "eng-thanksgiving",
+     "title": "The story of Thanksgiving Day (5d)",
+     "skills": [
+      "eng.thanks"
+     ],
+     "lesson": "lessons/eng-thanksgiving.json",
+     "n": 23
     }
    ],
    "toc": {
